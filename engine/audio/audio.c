@@ -1,6 +1,5 @@
-#include <SDL.h>
+#include <SDL2/SDL.h>
 #include <math.h>
-#include "tone.h"
 
 /// Размер буфера для звука
 #define AUDIO_BUFFER_SIZE 1024
