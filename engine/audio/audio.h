@@ -1,7 +1,11 @@
-#ifndef TONE_H
-#define TONE_H
+#ifndef AUDIO_H
+#define AUDIO_H
+
+#define AUDIO_BUFFER_SIZE 1024
+#define AUDIO_CHANNELS_COUNT 8
 
 void audio_init();
-void play_tone(float freq, int ms);
+void audio_close();
+void play_tone(float freq, int on);
 
-#endif#pragma once
+#endif 
