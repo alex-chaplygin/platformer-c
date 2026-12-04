@@ -23,11 +23,12 @@ animation_t* create_animation(image_t **frames, int frame_count, int speed, int 
     anim->looping = looping ? 1 : 0;
     anim->current_frame = 0;
     anim->tick = 0;
+    anim->paused = 0;
     return anim;
 }
 
 void update_animation(animation_t *anim) {
-    if (!anim)
+    if (!anim || anim->paused)
         return;
 
     anim->tick++;
@@ -42,8 +43,20 @@ void update_animation(animation_t *anim) {
     }
 }
 
-void draw_animation(animation_t *anim, int x, int y) {
+void pause_animation(animation_t *anim) {
     if (!anim)
+        return;
+    anim->paused = 1;
+}
+
+void resume_animation(animation_t *anim) {
+    if (!anim)
+        return;
+    anim->paused = 0;
+}
+
+void draw_animation(animation_t *anim, int x, int y) {
+    if (!anim || !anim->frames[anim->current_frame])
         return;
     draw_image(anim->frames[anim->current_frame], x, y);
 }

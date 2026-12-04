@@ -168,6 +168,12 @@ void remove_sprite(sprite_t *s) {
  * @brief Отрисовывает все спрайты в списке спрайтов.
  */
 void draw_sprites() {
-    for (sprite_t *s = first_sprite; s; s = s->next)
-        draw_image(s->im, s->x, s->y);
+    for (sprite_t *s = first_sprite; s; s = s->next) {
+        if (s->type == SPRITE) {
+            draw_image(s->im, s->x, s->y);
+        } else if (s->type == ANIMATION) {
+            update_animation(s->anim);
+            draw_animation(s->anim, s->x, s->y);
+        }
+    }
 }
