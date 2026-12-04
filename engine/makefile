@@ -1,0 +1,10 @@
+AUDIO=audio/audio.o audio/synth.o
+ENGINE=graphics.o image.o backend.o animation.o vec3.o world.o font.o gui.o $(AUDIO)
+CFLAGS=-fPIC -g
+LDFLAGS=-Wl,--no-as-needed -lSDL2 -lSDL2_image -lm
+
+libengine.a: $(ENGINE)
+	ar rcs $@ $^
+
+libengine.so: $(ENGINE)
+	gcc -shared -o $@ $^ $(LDFALGS)
