@@ -5,9 +5,8 @@
 #include "rooms.h"
 #include "player.h"
 #include "skull.h"
+#include "generator.h"
 #define TILE_SIZE 32 
-#define SCREEN_ROWS 25
-#define SCREEN_COLS 40 
 
 /**
  * @brief Проверяет имеется ли в указанном расположении 
