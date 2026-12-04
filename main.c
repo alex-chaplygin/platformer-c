@@ -3,6 +3,8 @@
 #include "engine/graphics.h"
 #include "engine/animation.h"
 #include "rooms.h"
+#include "player.h"
+#include "skull.h"
 #define TILE_SIZE 32 
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
@@ -46,16 +48,21 @@ int main(int argc, char *argv[])
     for (int row = 0; row < SCREEN_ROWS; row++) {
         screen[row] = map[row];
     }
-   image_t* hero = load_image("images/Sprite_left.png");
+    image_t* hero = load_image("images/player/Sprite_left.png");
     int hero_w = image_width(hero);
     int hero_h = image_height(hero);
-    sprite_t* hero_sprite = add_sprite(hero, 150, 604, 1);
+    sprite_t* hero_sprite = add_sprite(hero, 800, 494, 1);
     room_1_1(screen, SCREEN_COLS, SCREEN_ROWS);
     set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
+    animation_t *skull_left_anim = skull_left();
+    animation_t *skull_right_anim = skull_right();
+    sprite_t *skull_left_sprite = add_animation(skull_left(), 280, 584, 1);
+    sprite_t *skull_right_sprite = add_animation(skull_right_anim, 360, 584, 1);
     int speed = 5; // скорость перемещения влево вправо
     int up_speed = 7; // скорость прыжка наверх
     int down_speed = 7; // скорость падения
     int jump_timer = 0; // время прыжка
+    player_t *p = player_create(150, 604, 0);
     while (!is_quit()) {
         int new_x = hero_sprite->x;
         int new_y = hero_sprite->y;
@@ -85,10 +92,24 @@ int main(int argc, char *argv[])
                     new_y += 1;
         }
         move_sprite(hero_sprite, new_x, new_y);
+        if (key_pressed("P")) {
+            pause_animation(skull_left_anim);
+            pause_animation(skull_right_anim);
+        }
+        if (key_pressed("R")) {
+            resume_animation(skull_left_anim);
+            resume_animation(skull_right_anim);
+        }
+	player_update(p, screen, SCREEN_COLS, SCREEN_ROWS);
         draw_screen();
         draw_sprites();
         update_window();
     }
+    player_destroy(p);
+    remove_sprite(skull_left_sprite);
+    destroy_animation(skull_left_anim);
+    remove_sprite(skull_right_sprite);
+    destroy_animation(skull_right_anim);
     destroy_window();
     return 0;
 }
