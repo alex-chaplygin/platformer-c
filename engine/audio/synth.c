@@ -62,6 +62,32 @@ double synth_note_frequency(note_t note)
 
     return NOTE_A4_FREQUENCY * pow(2.0, (n - NOTE_A4) / 12.0);
 }
+
+// Генерация прямоугольного сигнала
+// t — время, freq — частота сигнала
+double generate_square(double t, double freq)
+{
+    double s = sin(2.0 * M_PI * freq * t);
+    return (s >= 0.0) ? 1.0 : -1.0;
+}
+
+// Генерация треугольного сигнала
+// t — время, freq — частота сигнала
+double generate_triangle(double t, double freq)
+{
+    return (2.0 / M_PI) * asin(sin(2.0 * M_PI * freq * t));
+}
+
+// Генерация сигнала с частотной модуляцией (FM)
+// carrier_freq — частота несущего сигнала
+// mod_freq — частота модулирующего сигнала
+// mod_index — глубина модуляции.
+double generate_fm(double t, double carrier_freq, double mod_freq, double mod_index)
+{
+    double modulator = sin(2.0 * M_PI * mod_freq * t);
+    return sin(2.0 * M_PI * carrier_freq * t + mod_index * modulator);
+}
+
 /*
  * synth_play_note - проиграть ноту: заполнить буфер синусоидой частоты
  * этой ноты с текущей громкостью. Прежнее содержимое буфера заменяется.
