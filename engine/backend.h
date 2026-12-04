@@ -13,4 +13,7 @@ int key_pressed(const char *key);
 int is_quit();
 void update_window();
 
+extern int window_width;
+extern int window_height;
+
 #endif

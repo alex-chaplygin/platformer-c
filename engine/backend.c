@@ -3,11 +3,13 @@
 #include <SDL2/SDL_image.h>
 #include "backend.h"
 
-static SDL_Window   *window   = NULL; // указатель на окно
-static SDL_Renderer *renderer = NULL; // указатель на рендерер
-static Uint32 frame_delay = 1000 / 60; // задержка в миллисекундах для обновления окна 
-static Uint32 last_frame_time = 0; // ремя с начала последнего кадра
-static int quit_flag = 0; // флаг выхода из программы
+SDL_Window   *window   = NULL; // указатель на окно
+SDL_Renderer *renderer = NULL; // указатель на рендерер
+Uint32 frame_delay = 1000 / 60; // задержка в миллисекундах для обновления окна 
+Uint32 last_frame_time = 0; // ремя с начала последнего кадра
+int quit_flag = 0; // флаг выхода из программы
+int window_width;
+int window_height;
 
 /**
  * @brief Создает окно с заданной шириной и высотой.
