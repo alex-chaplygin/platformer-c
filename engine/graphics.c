@@ -3,21 +3,24 @@
 #include "graphics.h"
 #include "backend.h"
 
-image_t *atlas = NULL; //указдатель на атлас тайлов
-int tile_width = 0; // ширина тайла
-int tile_height = 0; // высота тайла
-int tiles_in_row = 0; // количество тайлов в строке
-int **screen_map = NULL; // указатель на матрицу значений карты
-sprite_t *first_sprite = NULL; // указатель на первый спрайт в списке
-int screen_cols = 0; // количество столбцов в экране
-int screen_rows = 0; // количество строк в экране
+static image_t *atlas = NULL;
+static int tile_width = 0;
+static int tile_height = 0;
+static int tiles_in_row = 0;
+static sprite_t *first_sprite = NULL;
 
-/**
- * @brief Проверяет, является ли число степенью двойки.
- * @param n Число для проверки.
- * @return 1, если число является степенью двойки, иначе 0.
+/*
+ * Экраны расположены сеткой 2x2: screens[0] - screen, screens[1] - screen1,
+ * screens[2] - screen2, screens[3] - screen3. Размер у всех одинаковый.
  */
-int is_power_of_two(int n) {
+static int **screens[4] = {NULL, NULL, NULL, NULL};
+static int screen_cols = 0;
+static int screen_rows = 0;
+static int scroll_x = 0;
+static int scroll_y = 0;
+
+static int is_power_of_two(int n)
+{
     return (n > 0) && ((n & (n - 1)) == 0);
 }
 
@@ -27,7 +30,8 @@ int is_power_of_two(int n) {
  * @param h Высота тайла.
  * @param file_name Путь к файлу атласа.
  */
-void set_tiles(int w, int h, char *file_name){
+void set_tiles(int w, int h, char *file_name)
+{
     if (!is_power_of_two(w) || !is_power_of_two(h)) {
         printf("Ошибка: ширина и высота тайлов должны быть степенями двойки\n");
         return;
@@ -43,42 +47,108 @@ void set_tiles(int w, int h, char *file_name){
 }
 
 /**
- * @brief Устанавливает текущий экран для отрисовки.
- * @param screen Двумерный массив, представляющий текущий экран.
+ * @brief Устанавливает первый (левый верхний) экран и размер всех экранов.
+ * @param screen Двумерный массив тайлов экрана.
  * @param cols Количество столбцов в экране.
  * @param rows Количество строк в экране.
  */
-void set_screen(int **screen, int cols, int rows) {
-    screen_map = screen;
+void set_screen(int **screen, int cols, int rows)
+{
+    screens[0] = screen;
     screen_cols = cols;
     screen_rows = rows;
 }
 
 /**
- * @brief Отрисовывает текущий экран, используя атлас и размеры тайлов.
+ * @brief Устанавливает экран справа от первого. Размер берется из set_screen.
  */
-void draw_screen() {
-    if (!atlas || !screen_map)
-        return;
-    for (int row = 0; row < screen_rows; row++) {
-        for (int col = 0; col < screen_cols; col++) {
-            int tile = screen_map[row][col];
-            int part_x = (tile % tiles_in_row) * tile_width;
-            int part_y = (tile / tiles_in_row) * tile_height;
-            draw_part_image(atlas, part_x, part_y, tile_width, tile_height, col * tile_width, row * tile_height);
-        }
-    }
+void set_screen1(int **screen)
+{
+    screens[1] = screen;
 }
 
-/** 
- * Добавить спрайт в список
- *
- * @param s спрайт
+/**
+ * @brief Устанавливает экран под первым. Размер берется из set_screen.
  */
-void add_sprite_to_list(sprite_t *s, int z)
+void set_screen2(int **screen)
 {
-    sprite_t *before = NULL;          
-    sprite_t *after = first_sprite;   
+    screens[2] = screen;
+}
+
+/**
+ * @brief Устанавливает экран по диагонали от первого. Размер берется из set_screen.
+ */
+void set_screen3(int **screen)
+{
+    screens[3] = screen;
+}
+
+/**
+ * @brief Задает смещение окна относительно левого верхнего угла первого экрана.
+ * Смещение влияет только на сетку тайлов, спрайты не сдвигаются.
+ * @param ofs_x Смещение по горизонтали в пикселях.
+ * @param ofs_y Смещение по вертикали в пикселях.
+ */
+void set_scroll(int ofs_x, int ofs_y)
+{
+    scroll_x = ofs_x;
+    scroll_y = ofs_y;
+}
+
+static void draw_tile(int tile, int x, int y)
+{
+    int part_x = (tile % tiles_in_row) * tile_width;
+    int part_y = (tile / tiles_in_row) * tile_height;
+    draw_part_image(atlas, part_x, part_y, tile_width, tile_height, x, y);
+}
+
+/*
+ * Рисует экран, левый верхний угол которого находится в окне в точке (x, y).
+ * Из диапазона столбцов и строк экрана берутся только те, что пересекают окно:
+ * первый видимый тайл - тот, в котором лежит левая (верхняя) граница окна,
+ * последний - тот, в котором лежит правая (нижняя) граница.
+ */
+static void draw_map(int **map, int x, int y)
+{
+    int map_w = screen_cols * tile_width;
+    int map_h = screen_rows * tile_height;
+    if (!map || x >= window_width || y >= window_height || x + map_w <= 0 || y + map_h <= 0)
+        return;
+    int first_col = x < 0 ? -x / tile_width : 0;
+    int first_row = y < 0 ? -y / tile_height : 0;
+    int last_col = (window_width - x - 1) / tile_width;
+    int last_row = (window_height - y - 1) / tile_height;
+    if (last_col >= screen_cols)
+        last_col = screen_cols - 1;
+    if (last_row >= screen_rows)
+        last_row = screen_rows - 1;
+    for (int row = first_row; row <= last_row; row++)
+        for (int col = first_col; col <= last_col; col++)
+            draw_tile(map[row][col], x + col * tile_width, y + row * tile_height);
+}
+
+/**
+ * @brief Отрисовывает заданные экраны со смещением scroll. Тайлы вне окна не рисуются.
+ */
+void draw_background()
+{
+    if (!atlas)
+        return;
+    int screen_w = screen_cols * tile_width;
+    int screen_h = screen_rows * tile_height;
+    for (int i = 0; i < 4; i++)
+        draw_map(screens[i], (i % 2) * screen_w - scroll_x, (i / 2) * screen_h - scroll_y);
+}
+
+/**
+ * @brief Добавить спрайт в список, упорядоченный по координате z.
+ * @param s спрайт
+ * @param z координата z спрайта
+ */
+static void add_sprite_to_list(sprite_t *s, int z)
+{
+    sprite_t *before = NULL;
+    sprite_t *after = first_sprite;
     while (after && after->z <= z) {
         before = after;
         after = after->next;
@@ -88,18 +158,18 @@ void add_sprite_to_list(sprite_t *s, int z)
     if (before)
         before->next = s;
     else
-        first_sprite = s;       
+        first_sprite = s;
     if (after)
-        after->prev = s;    
+        after->prev = s;
 }
 
 /**
- * @brief Cоздает и добавляет спрайт в список спрайтов, 
+ * @brief Cоздает и добавляет спрайт в список спрайтов,
  * упорядоченный по координате z.
  * @param im Указатель на изображение спрайта.
  * @param x Координата x спрайта.
  * @param y Координата y спрайта.
- * @param z Координата z спрайта для определения порядка отрисовки).
+ * @param z Координата z спрайта для определения порядка отрисовки.
  * @return Указатель на добавленный спрайт.
  */
 sprite_t *add_sprite(image_t *im, int x, int y, int z)
@@ -115,12 +185,12 @@ sprite_t *add_sprite(image_t *im, int x, int y, int z)
 }
 
 /**
- * @brief Cоздает и добавляет спрайт в список спрайтов, 
+ * @brief Cоздает и добавляет анимированный спрайт в список спрайтов,
  * упорядоченный по координате z.
- * @param im Указатель на изображение спрайта.
+ * @param a Указатель на анимацию.
  * @param x Координата x спрайта.
  * @param y Координата y спрайта.
- * @param z Координата z спрайта для определения порядка отрисовки).
+ * @param z Координата z спрайта для определения порядка отрисовки.
  * @return Указатель на добавленный спрайт.
  */
 sprite_t *add_animation(animation_t *a, int x, int y, int z)
@@ -141,7 +211,8 @@ sprite_t *add_animation(animation_t *a, int x, int y, int z)
  * @param x Новая координата x спрайта.
  * @param y Новая координата y спрайта.
  */
-void move_sprite(sprite_t *s, int x, int y) {
+void move_sprite(sprite_t *s, int x, int y)
+{
     if (!s)
         return;
     s->x = x;
@@ -152,28 +223,46 @@ void move_sprite(sprite_t *s, int x, int y) {
  * @brief Удаляет спрайт из списка спрайтов и освобождает его память.
  * @param s Указатель на спрайт для удаления.
  */
-void remove_sprite(sprite_t *s) {
+void remove_sprite(sprite_t *s)
+{
     if (!s)
         return;
     if (s->prev)
         s->prev->next = s->next;
     else
-        first_sprite = s->next;     
-    if (s->next) 
+        first_sprite = s->next;
+    if (s->next)
         s->next->prev = s->prev;
     free(s);
 }
 
+static image_t *sprite_image(sprite_t *s)
+{
+    if (s->type == ANIMATION)
+        return s->anim->frames[s->anim->current_frame];
+    return s->im;
+}
+
 /**
- * @brief Отрисовывает все спрайты в списке спрайтов.
+ * @brief Отрисовывает спрайты в порядке z. Спрайты вне окна не рисуются,
+ * анимации при этом продолжают обновляться.
  */
-void draw_sprites() {
+void draw_sprites()
+{
     for (sprite_t *s = first_sprite; s; s = s->next) {
-        if (s->type == SPRITE) {
-            draw_image(s->im, s->x, s->y);
-        } else if (s->type == ANIMATION) {
+        if (s->type == ANIMATION)
             update_animation(s->anim);
-            draw_animation(s->anim, s->x, s->y);
-        }
+        image_t *im = sprite_image(s);
+        if (im && s->x < window_width && s->y < window_height && s->x + image_width(im) > 0 && s->y + image_height(im) > 0)
+            draw_image(im, s->x, s->y);
     }
+}
+
+/**
+ * @brief Отрисовывает всю графику: сначала фон, затем спрайты.
+ */
+void draw_screen()
+{
+    draw_background();
+    draw_sprites();
 }

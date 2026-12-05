@@ -101,7 +101,6 @@ int main(int argc, char *argv[])
         }
 	player_update(p, screen, SCREEN_COLS, SCREEN_ROWS);
         draw_screen();
-        draw_sprites();
         update_window();
     }
     player_destroy(p);
