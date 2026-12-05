@@ -16,10 +16,13 @@ int window_height;
  * @param width Значение ширины окна.
  * @param height Значение высоты окна.
  */
-void create_window(int width, int height) {
+void create_window(int width, int height)
+{
     SDL_Init(SDL_INIT_VIDEO);
     IMG_Init(IMG_INIT_PNG);
     window = SDL_CreateWindow("Platformer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WINDOW_SHOWN);
+    window_width = width;
+    window_height = height;
     if (!window) {
         printf("Ошибка создания окна: %s\n", SDL_GetError());
         return;
@@ -36,7 +39,8 @@ void create_window(int width, int height) {
 /**
  * @brief Уничтожает окно и освобождает ресурсы.
  */
-void destroy_window() {
+void destroy_window()
+{
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     IMG_Quit();
@@ -58,7 +62,8 @@ void set_fps(int fps) {
  * @param path Путь к файлу изображения.
  * @return Загруженное изображение в виде структуры image_t, или NULL в случае ошибки.
  */
-image_t* load_image(char *path) {
+image_t* load_image(char *path)
+{
     SDL_Texture* texture = IMG_LoadTexture(renderer, path);
     if (!texture) {
         printf("Ошибка загрузки изображения: %s\n", SDL_GetError());
@@ -75,7 +80,8 @@ image_t* load_image(char *path) {
  * @param x Координата X для размещения изображения.
  * @param y Координата Y для размещения изображения.
  */
-void draw_image(image_t *im, int x, int y) {
+void draw_image(image_t *im, int x, int y)
+{
     SDL_Rect place = {x, y, im->width, im->height};
     SDL_RenderCopy(renderer, (SDL_Texture*)im->data, NULL, &place);
 }
@@ -90,10 +96,25 @@ void draw_image(image_t *im, int x, int y) {
  * @param x Координата X для размещения изображения.
  * @param y Координата Y для размещения изображения.
  */
-void draw_part_image(image_t *im, int part_x, int part_y, int part_w, int part_h, int x, int y) {
+void draw_part_image(image_t *im, int part_x, int part_y, int part_w, int part_h, int x, int y)
+{
     SDL_Rect part = {part_x, part_y, part_w, part_h};
     SDL_Rect place = {x, y, part_w, part_h};
     SDL_RenderCopy(renderer, (SDL_Texture*)im->data, &part, &place);
+}
+
+/** 
+ * Установить область отсечения
+ *
+ * @param x координата x левого вернего угла области
+ * @param y координата x левого вернего угла области
+ * @param w ширина области
+ * @param h высота области
+ */
+void set_clip_rect(int x, int y, int w, int h)
+{
+    SDL_Rect clipRect = {x, y, w, h};
+    SDL_RenderSetClipRect(renderer, &clipRect);
 }
 
 /**
@@ -101,7 +122,8 @@ void draw_part_image(image_t *im, int part_x, int part_y, int part_w, int part_h
  * @param key Символ нажатой клавиши для проверки.
  * @return 1, если клавиша нажата, иначе 0.
  */
-int key_pressed(const char *key) {
+int key_pressed(const char *key)
+{
     const Uint8 *state = SDL_GetKeyboardState(NULL);
     SDL_Scancode scancode = SDL_GetScancodeFromName(key);
     return state[scancode];
@@ -111,14 +133,16 @@ int key_pressed(const char *key) {
  * @brief Проверяет, был ли запрос на выход из программы.
  * @return 1, если был запрос на выход, иначе 0.
  */
-int is_quit() {
+int is_quit()
+{
     return quit_flag;
 }
 
 /**
  * @brief Обновляет окно, обрабатывает события и отображает содержимое.
  */
-void update_window() {
+void update_window()
+{
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_QUIT)
