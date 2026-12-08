@@ -111,7 +111,7 @@ void set_accel(object_t* o, vec3_t a)
  */
 void object_set_state(object_t *o, int state)
 {
-    if (!o || !state)
+    if (!o)
         return;
     if (o->sprite)
         remove_sprite(o->sprite);

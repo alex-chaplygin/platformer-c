@@ -51,16 +51,19 @@ enum {
 // Функции, которые выполняются один раз при переходе в состояние
 void skull_left_first(object_t *obj)
 {
+    printf("skull state: LEFT\n");
     set_velocity(obj, vec3_create(-SKULL_SPEED, 0, 0));
 }
 
 void skull_right_first(object_t *obj)
 {
+    printf("skull state: RIGHT\n");
     set_velocity(obj, vec3_create(SKULL_SPEED, 0, 0));
 }
 
 void skull_stand_first(object_t *obj)
 {
+    printf("skull state: STAND\n");
     set_velocity(obj, vec3_create(0, 0, 0));
 }
 
@@ -179,20 +182,11 @@ int main(int argc, char *argv[])
 
         // смена состояний по клавишам 1, 2, 3 (только если состояние действительно меняется)
         if (key_pressed("1") && skull_obj->state != get_state(SKULL_LEFT)) 
-        {
             object_set_state(skull_obj, SKULL_LEFT);
-            printf("skull state: LEFT\n");
-        }
         if (key_pressed("2") && skull_obj->state != get_state(SKULL_RIGHT)) 
-        {
             object_set_state(skull_obj, SKULL_RIGHT);
-            printf("skull state: RIGHT\n");
-        }
         if (key_pressed("3") && skull_obj->state != get_state(SKULL_STAND)) 
-        {
             object_set_state(skull_obj, SKULL_STAND);
-            printf("skull state: STAND\n");
-        }
 
         world_update(); // обновляет все объекты
         draw_screen();  // фон + спрайты
