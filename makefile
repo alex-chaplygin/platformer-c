@@ -1,5 +1,5 @@
 SRC=generator.o main.o rooms.o skull.o player.o
-LIB=engine/libengine.a
+LIB=engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
 LDFLAGS=-L./engine -lengine -lSDL2 -lSDL2_image -lm
 CFLAGS=-g
 

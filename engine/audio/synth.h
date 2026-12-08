@@ -16,10 +16,23 @@ typedef enum {
     NOTE_COUNT
 } note_t;
 
+/** Инициализация синтезатора: частота дискретизации и громкость. */
 int synth_init(int sample_rate, int volume);
+
+/** Длительность нарастания в отсчётах. */
+void set_attack(int val);
+/** Длительность спада в отсчётах. */
+void set_decay(int val);
+/** Уровень удержания громкости от 0 до 1. */
+void set_sustain(float val);
+/** Длительность затухания в отсчётах. */
+void set_release(int val);
+
+/** Запуск ноты. */
 int synth_play_note(note_t note);
-double synth_note_frequency(note_t note);
-const sample_t *synth_get_buffer(void);
-int synth_get_sample_rate(void);
+/** Начало затухания ноты. */
+int synth_stop_note(void);
+/** Заполнение буфера: buf — адрес, size — количество отсчётов. */
+void synth_get_buffer(sample_t *buf, int size);
 
 #endif
