@@ -9,7 +9,6 @@
 
  // Указатель на первый элемент списка (голову) и счетчик объектов
 object_t* head = NULL;
-int object_count = 0;
 
 /**
  * Функция добавления нового игрового объекта в начало двусвязного списка.
@@ -22,9 +21,8 @@ int object_count = 0;
  * @param state_id идентификатор начального состояния объекта
  * @return указатель на созданный объект или NULL при ошибке выделения памяти
  */
-object_t* add_object(vec3_t pos, vec3_t v, vec3_t a, int state_id) 
+object_t* create_object(vec3_t pos, vec3_t v, vec3_t a, int state_id) 
 {
-
     object_t* new_obj = (object_t*)malloc(sizeof(object_t));
     if (new_obj == NULL) 
         return NULL;
@@ -39,42 +37,9 @@ object_t* add_object(vec3_t pos, vec3_t v, vec3_t a, int state_id)
     if (new_obj->state != NULL && new_obj->state->animation != NULL) 
         new_obj->sprite = add_animation(new_obj->state->animation, pos.x, pos.y, pos.z);
 
-    new_obj->next = head;
+    new_obj->next = NULL;
     new_obj->prev = NULL;
-
-    if (head != NULL) 
-        head->prev = new_obj;
-
-    head = new_obj;
-    object_count++;
-
     return new_obj;
-}
-
-/**
- * Функция удаления игрового объекта из двусвязного списка.
- * Перепривязывает соседние узлы, удаляет спрайт объекта и освобождает память.
- *
- * @param o указатель на удаляемый объект
- */
-void remove_object(object_t* o)
-{
-    if (o == NULL) return;
-
-    if (o == head) 
-        head = o->next;
-
-    if (o->prev != NULL) 
-        o->prev->next = o->next;
-
-    if (o->next != NULL)
-        o->next->prev = o->prev;
-
-    if (o->sprite != NULL) 
-        remove_sprite(o->sprite);
-
-    free(o);
-    object_count--;
 }
 
 /**
@@ -156,25 +121,6 @@ void world_update()
 }
 
 /**
- * Функция вывода координат и скоростей всех объектов мира в консоль.
- */
-void world_print() 
-{
-    printf("--- Game World (objects: %d) ---\n", object_count);
-    object_t* current = head;
-    int i = 1;
-    while (current != NULL) {
-        printf("Object %d: Position (%.1f, %.1f, %.1f) | Velocity (%.1f, %.1f, %.1f)\n",
-            i,
-            current->pos.x, current->pos.y, current->pos.z,
-            current->v.x, current->v.y, current->v.z);
-        current = current->next;
-        i++;
-    }
-    printf("----------------------------------\n\n");
-}
-
-/**
  * Функция полной очистки игрового мира.
  * Удаляет спрайты всех объектов, освобождает память двусвязного списка
  * и сбрасывает счётчик объектов.
@@ -192,5 +138,4 @@ void world_free(void)
         current = next_obj;
     }
     head = NULL;
-    object_count = 0;
 }

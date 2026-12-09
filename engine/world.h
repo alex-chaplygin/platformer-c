@@ -27,7 +27,7 @@ struct object_t {
 };
 
 
-object_t* add_object(vec3_t pos, vec3_t v, vec3_t a, int state_id);
+object_t* create_object(vec3_t pos, vec3_t v, vec3_t a, int state_id);
 
 void remove_object(object_t* o);
 

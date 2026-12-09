@@ -109,7 +109,7 @@ int main(int argc, char *argv[])
     register_state(SKULL_STAND, state_stand_anim, skull_stand_first, NULL);
 
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
-    object_t* skull_obj = add_object(
+    object_t* skull_obj = create_object(
         vec3_create(640, 480, 1),
         vec3_create(0, 0, 0),
         vec3_create(0, 0, 0),
@@ -194,7 +194,6 @@ int main(int argc, char *argv[])
     }
 
     player_destroy(p);
-    remove_object(skull_obj);
     destroy_animation(state_left_anim);
     destroy_animation(state_right_anim);
     destroy_animation(state_stand_anim);
