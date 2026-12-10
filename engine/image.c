@@ -46,3 +46,13 @@ void *image_data(image_t *i)
 {
     return i->data;
 }
+
+/** 
+ * Освободить память под изображение
+ *
+ * @param i изображение
+ */
+void free_image(image_t *i)
+{
+    free(i);
+}
