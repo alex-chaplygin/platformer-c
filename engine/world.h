@@ -28,19 +28,10 @@ struct object_t {
 
 
 object_t* create_object(vec3_t pos, vec3_t v, vec3_t a, int state_id);
-
-void remove_object(object_t* o);
-
 void object_set_state(object_t *o, int state);
-
+void object_update(object_t *o);
 void set_velocity(object_t* o, vec3_t v);
-
 void set_accel(object_t* o, vec3_t a);
 
-void world_update();
-
-void world_print();
-
-void world_free();
 
 #endif // !WORLD_H

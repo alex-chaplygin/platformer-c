@@ -6,12 +6,24 @@
 #include <stdlib.h>
 #include "world.h"
 #include "map.h"
+#include "objects_list.h"
+#include "backend.h"
+#include "graphics.h"
 
-map_t **maps = NULL;      // матрица мира: world_rows * world_cols указателей на карты
+/// матрица мира: world_rows * world_cols указателей на карты
+map_t **maps = NULL;
+/// число строк в матрице карт
 int world_rows = 0;
+/// число столбцов в матрице карт
 int world_cols = 0;
-int map_width = 0;           // размеры карты в тайлах
+/// ширина каждой карты в тайлах
+int map_width = 0;
+/// высота каждой карты в тайлах
 int map_height = 0;
+/// список объектов мира
+object_list_t *objects;
+/// указатель на пользовательскую функцию обработки ввода
+void (*input_func)();
 
 /**
  * @brief Возвращает карту из клетки матрицы мира.
@@ -36,6 +48,7 @@ void world_init(int rows, int cols)
     world_rows = rows;
     world_cols = cols;
     maps = calloc(rows * cols, sizeof(map_t *));
+    objects = create_object_list();
 }
 
 /**
@@ -72,5 +85,60 @@ void world_free(void)
     maps = NULL;
     world_rows = 0;
     world_cols = 0;
+    list_free(objects);
 }
 
+/** 
+ * Добавить объект в мир
+ *
+ * @param obj объект
+ */
+void add_object(object_t *obj)
+{
+    list_add_object(objects, obj);
+}
+
+/** 
+ * Удалить объект из мира
+ *
+ * @param obj объект
+ */
+void remove_object(object_t *obj)
+{
+    list_remove_object(objects, obj);
+    if (obj->sprite != NULL) 
+	remove_sprite(obj->sprite);
+}
+
+void set_input_func(void (*func)())
+{
+    input_func = func;
+}
+
+/**
+ * Функция обновления всех объектов игрового мира за один кадр.
+ */
+void world_update() 
+{
+    object_t* current = objects->head;
+    while (current != NULL) 
+    {
+        object_update(current);
+        current = current->next;
+    }
+}
+
+/** 
+ * Главный цикл движка
+ */
+void engine_run()
+{
+    while (!is_quit()) 
+    {
+	input_func();
+        world_update(); // обновляет все объекты
+        draw_screen();  // фон + спрайты
+        update_window();
+    }
+    destroy_window();
+}

@@ -9,3 +9,6 @@ CFLAGS=-g
 
 $(LIB):
 	make -C engine
+
+run: /tmp/platformer
+	DBUS_FATAL_WARNINGS=0 /tmp/platformer

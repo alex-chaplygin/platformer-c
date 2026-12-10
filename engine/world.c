@@ -106,36 +106,3 @@ void object_update(object_t *o)
     if (o->state && o->state->update)
         o->state->update(o);
 }
-
-/**
- * Функция обновления всех объектов игрового мира за один кадр.
- */
-void world_update() 
-{
-    object_t* current = head;
-    while (current != NULL) 
-    {
-        object_update(current);
-        current = current->next;
-    }
-}
-
-/**
- * Функция полной очистки игрового мира.
- * Удаляет спрайты всех объектов, освобождает память двусвязного списка
- * и сбрасывает счётчик объектов.
- */
-void world_free(void) 
-{
-    object_t* current = head;
-    while (current != NULL) 
-    {
-        object_t* next_obj = current->next; // Сохраняем указатель на следующий узел
-        if (current->sprite != NULL) 
-            remove_sprite(current->sprite);
-
-        free(current); // Освобождаем текущий
-        current = next_obj;
-    }
-    head = NULL;
-}
