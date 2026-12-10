@@ -38,6 +38,8 @@ void set_tiles(int w, int h, char *file_name)
     }
     tile_width = w;
     tile_height = h;
+    if (atlas)
+	free_image(atlas);
     atlas = load_image(file_name);
     if (!atlas) {
         printf("Ошибка: не удалось загрузить атлас\n");
