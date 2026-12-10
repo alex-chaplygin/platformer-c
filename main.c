@@ -8,9 +8,24 @@
 #include "rooms.h"
 #include "skull.h"
 #include "generator.h"
-#define TILE_SIZE 32 
 
+#define TILE_SIZE 32 
+#define MAX_FLOOR 10
+#define MAX_ROOM 10
+
+/// Череп
 object_t* skull_obj;
+/// Текущий этаж
+int cur_floor = 0;
+/// Текущая комната
+int cur_room = 0;
+int* screen[SCREEN_ROWS];          // массив указателей на строки карты
+typedef void (*map_func)(int**);
+/// Указатели на функции генерирующие комнату по номерам
+map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {{room_1_1},
+					   {room_2_1, room_2_2, room_2_3},
+					   {room_3_1, room_3_2, room_3_3, room_3_4, room_3_5},
+};
 
 /**
  * @brief Проверяет имеется ли в указанном расположении 
@@ -66,8 +81,28 @@ void skull_right_first(object_t *obj)
 
 void skull_stand_first(object_t *obj)
 {
-    printf("skull state: STAND\n");
     set_velocity(obj, vec3_create(0, 0, 0));
+}
+
+/** 
+ * Установить экран на текущий этаж
+ */
+void set_cur_screen()
+{
+    printf("set screen %d %d\n", cur_floor, cur_room);
+    if (cur_floor < 0)
+	cur_floor = 0;
+    if (cur_floor >= MAX_FLOOR)
+	cur_floor = MAX_FLOOR - 1;
+    if (cur_room < 0)
+	cur_room = 0;
+    if (cur_room >= MAX_ROOM)
+	cur_room = MAX_ROOM - 1;
+    map_func f = all_rooms[cur_floor][cur_room];
+    if (f) {
+	f(screen);
+	set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
+    }
 }
 
 void input()
@@ -82,6 +117,18 @@ void input()
     } else if (key_pressed("S")) {
 	object_set_state(skull_obj, SKULL_STAND);
 	set_velocity(skull_obj, vec3_create(0, SKULL_SPEED, 0));
+    } else if (key_pressed("I")) {
+	cur_floor--;
+	set_cur_screen();
+    } else if (key_pressed("K")) {
+	cur_floor++;
+	set_cur_screen();
+    } else if (key_pressed("J")) {
+	cur_room--;
+	set_cur_screen();
+    } else if (key_pressed("L")) {     
+	cur_room++;
+	set_cur_screen();
     } else
 	object_set_state(skull_obj, SKULL_STAND);
 }
@@ -89,14 +136,13 @@ void input()
 int main(int argc, char *argv[]) 
 {
     create_window(1280, 800);
-    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas.png");
+    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas_rooms_2.png");
 
     int map[SCREEN_ROWS][SCREEN_COLS]; // двумерный массив для карты
-    int* screen[SCREEN_ROWS];          // массив указателей на строки карты
     for (int row = 0; row < SCREEN_ROWS; row++) {
         screen[row] = map[row];
     }
-    room_1_1(screen, SCREEN_COLS, SCREEN_ROWS);
+    room_1_1(screen);
     set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
 
     animation_t* skull_left_anim = skull_left();

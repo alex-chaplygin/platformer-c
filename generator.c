@@ -94,3 +94,18 @@ void build_door(int **map, int x, int y, int length)
         return;
     map_fill_tiles(map, x, y, 1, length, TILE_BLUE_DOOR);
 }
+
+/**
+ * @brief Создает лестницу на карте
+ * @param map Указатель на карту
+ * @param x Координата X двери
+ * @param y Координата Y двери
+ * @param length Высота лестницы
+ */
+void build_stairs(int **map, int x, int y, int length) 
+{
+    if (length <= 0)
+        return;
+    map_fill_tiles(map, x, y, 1, length, TILE_LADDER_LEFT);
+    map_fill_tiles(map, x + 1, y, 1, length, TILE_LADDER_RIGHT);
+}

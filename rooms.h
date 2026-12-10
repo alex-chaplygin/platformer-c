@@ -1,1 +1,9 @@
-void room_1_1(int **map, int width, int height);
+void room_1_1(int **map);
+void room_2_1(int** map);
+void room_2_2(int** map);
+void room_2_3(int** map);
+void room_3_1(int** map);
+void room_3_2(int** map);
+void room_3_3(int** map);
+void room_3_4(int** map);
+void room_3_5(int** map);
