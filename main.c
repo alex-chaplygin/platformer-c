@@ -89,6 +89,7 @@ void skull_stand_first(object_t *obj)
  */
 void set_cur_screen()
 {
+    char buf[30];
     printf("set screen %d %d\n", cur_floor, cur_room);
     if (cur_floor < 0)
 	cur_floor = 0;
@@ -101,6 +102,8 @@ void set_cur_screen()
     map_func f = all_rooms[cur_floor][cur_room];
     if (f) {
 	f(screen);
+	sprintf(buf, "images/atlas%d.png", cur_floor + 1);
+	set_tiles(TILE_SIZE, TILE_SIZE, buf);
 	set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
     }
 }
@@ -136,7 +139,7 @@ void input()
 int main(int argc, char *argv[]) 
 {
     create_window(1280, 800);
-    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas_rooms_2.png");
+    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
 
     int map[SCREEN_ROWS][SCREEN_COLS]; // двумерный массив для карты
     for (int row = 0; row < SCREEN_ROWS; row++) {
