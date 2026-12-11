@@ -90,8 +90,8 @@ void object_set_state(object_t *o, int state)
 
 /**
  * Функция обновления состояния игрового объекта за один кадр.
- * Пересчитывает скорость и координаты объекта, обновляет позицию спрайта
- * и его анимацию, а также вызывает функцию update текущего состояния.
+ * Пересчитывает скорость и координаты объекта, обновляет позицию спрайта, 
+ * а также вызывает функцию update текущего состояния.
  *
  * @param o указатель на игровой объект
  */
@@ -99,10 +99,8 @@ void object_update(object_t *o)
 {
     o->v = vec3_add(o->v, o->a);
     o->pos = vec3_add(o->pos, o->v);
-    if (o->sprite) {
+    if (o->sprite)
         move_sprite(o->sprite, o->pos.x, o->pos.y);
-        update_animation(o->sprite->anim);
-    }
     if (o->state && o->state->update)
         o->state->update(o);
 }
