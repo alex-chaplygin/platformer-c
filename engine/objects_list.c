@@ -1,5 +1,14 @@
+/**
+ * @file   objects_list.c
+ * @author alex <alex@alex-home>
+ * @date   Fri Dec 11 07:46:10 2026
+ * 
+ * @brief  Абстрактный тип - список игровых объектов
+ * 
+ */
+
 #include <stdlib.h>
-#include "world.h"
+#include "object.h"
 #include "objects_list.h"
 
 /*

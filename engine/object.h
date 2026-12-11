@@ -1,8 +1,3 @@
-/**
- * @file world.h
- * @brief Заголовочный файл физического мира (двусвязный список).
- */
-
 #ifndef WORLD_H
 #define WORLD_H
 

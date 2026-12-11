@@ -1,5 +1,14 @@
+/**
+ * @file   map.c
+ * @author alex <alex@alex-home>
+ * @date   Fri Dec 11 07:46:41 2026
+ * 
+ * @brief  Карта(комната) мира
+ * 
+ */
+
 #include <stdlib.h>
-#include "world.h"
+#include "object.h"
 #include "map.h"
 
 // создать карту на основе матрицы тайлов

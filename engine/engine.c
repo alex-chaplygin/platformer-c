@@ -1,10 +1,10 @@
 /**
  * @file engine.c
- * @brief Реализация главного модуля движка: мир из комнат и системы координат.
+ * @brief Главный модуль движка: мир из комнат, список глобальных объектов.
  */
 
 #include <stdlib.h>
-#include "world.h"
+#include "object.h"
 #include "map.h"
 #include "objects_list.h"
 #include "backend.h"
@@ -87,6 +87,15 @@ void world_free(void)
     world_cols = 0;
     list_free(objects);
 }
+
+/**
+ * @file   engine.c
+ * @author alex <alex@alex-home>
+ * @date   Fri Dec 11 07:38:41 2026
+ * 
+ * @brief  Главный модуль игрового движка
+ * 
+ */
 
 /** 
  * Добавить объект в мир

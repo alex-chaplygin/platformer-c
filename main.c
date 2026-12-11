@@ -1,8 +1,17 @@
+/**
+ * @file   main.c
+ * @author alex <alex@alex-home>
+ * @date   Fri Dec 11 07:40:22 2026
+ * 
+ * @brief  Главная программа игры
+ * 
+ */
+
 #include <stdio.h>
 #include "engine/backend.h"
 #include "engine/graphics.h"
 #include "engine/animation.h"
-#include "engine/world.h"
+#include "engine/object.h"
 #include "engine/map.h"
 #include "engine/engine.h"
 #include "rooms.h"

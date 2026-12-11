@@ -1,6 +1,15 @@
+/**
+ * @file   states.c
+ * @author alex <alex@alex-home>
+ * @date   Fri Dec 11 07:45:36 2026
+ * 
+ * @brief  Регистрация и хранения состояний
+ * 
+ */
+
 #include <stdio.h>
-#include "world.h"
-#include "graphics.h"
+#include "animation.h"
+#include "object.h"
 #include "states.h"
 
 state_t states[MAX_STATES];
