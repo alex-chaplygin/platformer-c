@@ -10,6 +10,10 @@ Uint32 last_frame_time = 0; // ремя с начала последнего к�
 int quit_flag = 0; // флаг выхода из программы
 int window_width;
 int window_height;
+/// указатель на пользовательскую функцию нажатия клавиши
+void (*key_down_func)(char) = NULL;
+/// указатель на пользовательскую функцию отпускания клавиши
+void (*key_up_func)(char) = NULL;
 
 /**
  * @brief Создает окно с заданной шириной и высотой.
@@ -55,6 +59,26 @@ void set_fps(int fps) {
     if (fps <= 0) 
         fps = 60;
     frame_delay = 1000 / fps;
+}
+
+/** 
+ * Задать функцию нажатия клавиши
+ *
+ * @param func функция
+ */
+void set_key_down(void (*func)(char))
+{
+    key_down_func = func;
+}
+
+/** 
+ * Задать функцию отпускания клавиши
+ *
+ * @param func функция
+ */
+void set_key_up(void (*func)(char))
+{
+    key_up_func = func;
 }
 
 /**
@@ -118,18 +142,6 @@ void set_clip_rect(int x, int y, int w, int h)
 }
 
 /**
- * @brief Проверяет, была ли нажата клавиша.
- * @param key Символ нажатой клавиши для проверки.
- * @return 1, если клавиша нажата, иначе 0.
- */
-int key_pressed(const char *key)
-{
-    const Uint8 *state = SDL_GetKeyboardState(NULL);
-    SDL_Scancode scancode = SDL_GetScancodeFromName(key);
-    return state[scancode];
-}
-
-/**
  * @brief Проверяет, был ли запрос на выход из программы.
  * @return 1, если был запрос на выход, иначе 0.
  */
@@ -147,6 +159,13 @@ void update_window()
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_QUIT)
             quit_flag = 1;
+	else if (event.type == SDL_KEYDOWN) {
+	    if (key_down_func)
+		key_down_func(event.key.keysym.sym);
+	} else if (event.type == SDL_KEYUP) {
+	    if (key_up_func)
+		key_up_func(event.key.keysym.sym);
+	}
     }
 
     SDL_RenderPresent(renderer);

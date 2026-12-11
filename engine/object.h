@@ -2,6 +2,7 @@
 #define WORLD_H
 
 #include "vec3.h"
+#include "animation.h"
 #include "graphics.h"
 
 typedef struct object_t object_t;

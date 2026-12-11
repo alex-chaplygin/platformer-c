@@ -59,6 +59,7 @@ animation_t* create_animation(image_t **frames, int frame_count, int speed, int 
         return NULL;
     }
     memcpy(anim->frames, frames, sizeof(image_t*) * frame_count);
+    return anim;
 }
 
 /**
@@ -146,9 +147,9 @@ void resume_animation(animation_t *anim)
 void draw_animation(animation_t *anim, int x, int y)
 {
     if (!anim)
-	return;
+        return;
     if (!anim->frames[anim->current_frame])
-	return;
+      return;
     draw_image(anim->frames[anim->current_frame], x, y);
 }
 

@@ -22,8 +22,6 @@ int map_width = 0;
 int map_height = 0;
 /// список объектов мира
 object_list_t *objects;
-/// указатель на пользовательскую функцию обработки ввода
-void (*input_func)();
 
 /**
  * @brief Возвращает карту из клетки матрицы мира.
@@ -119,11 +117,6 @@ void remove_object(object_t *obj)
 	remove_sprite(obj->sprite);
 }
 
-void set_input_func(void (*func)())
-{
-    input_func = func;
-}
-
 /**
  * Функция обновления всех объектов игрового мира за один кадр.
  */
@@ -144,7 +137,6 @@ void engine_run()
 {
     while (!is_quit()) 
     {
-	input_func();
         world_update(); // обновляет все объекты
         draw_screen();  // фон + спрайты
         update_window();

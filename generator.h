@@ -26,6 +26,8 @@ enum {
     TILE_COL_RIGHT,
     TILE_FIRE_1,
     TILE_FIRE_2,
+    TILE_LADDER_TOP_LEFT,   ///< Левая половина верхушки лестницы в кладке
+    TILE_LADDER_TOP_RIGHT,  ///< Правая половина верхушки лестницы в кладке
 };
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
@@ -39,3 +41,4 @@ void build_rope(int **map, int x, int y, int length);
 void build_track(int **map, int x, int y, int length);
 void build_door(int **map, int x, int y, int length);
 void build_stairs(int **map, int x, int y, int length);
+void build_wall_stairs(int **map, int x, int y, int length);

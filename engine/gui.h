@@ -2,6 +2,7 @@
 #define GUI_H
 
 #include "image.h"
+#include "animation.h"
 #include "graphics.h"
 
 typedef struct gui_element_t gui_element_t;

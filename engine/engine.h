@@ -19,7 +19,6 @@ void set_map(map_t *map, int row, int col);
 map_t *get_map(int row, int col);
 void add_object(object_t *obj);
 void remove_object(object_t *obj);
-void set_input_func(void (*func)());
 void engine_run();
 
 #endif // !ENGINE_H
