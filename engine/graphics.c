@@ -1,5 +1,15 @@
+/**
+ * @file   graphics.c
+ * @author alex <alex@alex-home>
+ * @date   Fri Dec 11 10:35:00 2026
+ * 
+ * @brief  Графическая подсистема: тайлы, спрайты, скроллинг
+ * 
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
+#include "animation.h"
 #include "graphics.h"
 #include "backend.h"
 
@@ -238,25 +248,28 @@ void remove_sprite(sprite_t *s)
     free(s);
 }
 
-static image_t *sprite_image(sprite_t *s)
-{
-    if (s->type == ANIMATION)
-        return s->anim->frames[s->anim->current_frame];
-    return s->im;
-}
-
 /**
  * @brief Отрисовывает спрайты в порядке z. Спрайты вне окна не рисуются,
- * анимации при этом продолжают обновляться.
  */
 void draw_sprites()
 {
     for (sprite_t *s = first_sprite; s; s = s->next) {
-        if (s->type == ANIMATION)
-            update_animation(s->anim);
-        image_t *im = sprite_image(s);
-        if (im && s->x < window_width && s->y < window_height && s->x + image_width(im) > 0 && s->y + image_height(im) > 0)
-            draw_image(im, s->x, s->y);
+	if (s->type == ANIMATION) {
+	    animation_t *anim = s->anim;
+	    if (anim->type == ANIM_IMAGE)
+		draw_animation(anim, s->x, s->y);
+	    else if (s->anim->type == ANIM_TILE) {
+		int *tiles = anim->tiles + anim->current_frame * anim->width * anim->height;
+		for (int y = s->y; y < s->y + anim->height; y++)
+		    for (int x = s->x; x < s->x + anim->width; x++)
+			draw_tile(*tiles++, x * tile_width, y * tile_height);
+	    }
+	    update_animation(anim);
+	} else {
+	    image_t *im = s->im;
+	    if (im && s->x < window_width && s->y < window_height && s->x + image_width(im) > 0 && s->y + image_height(im) > 0)
+		draw_image(im, s->x, s->y);
+	}
     }
 }
 
