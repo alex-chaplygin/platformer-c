@@ -1,4 +1,4 @@
-SRC=generator.o main.o rooms.o rooms3.o skull.o player.o
+SRC=generator.o main.o rooms.o rooms3.o skull.o player.o plat.o
 LIB=engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
 LDFLAGS=-L./engine -lengine -lSDL2 -lSDL2_image -lm
 CFLAGS=-g

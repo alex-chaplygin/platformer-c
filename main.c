@@ -17,6 +17,7 @@
 #include "rooms.h"
 #include "skull.h"
 #include "generator.h"
+#include "plat.h"
 
 #define TILE_SIZE 32 
 #define MAX_FLOOR 10
@@ -187,6 +188,8 @@ int main(int argc, char *argv[])
     set_map(screen, 1, 1);*/
     add_object(skull_obj);
     set_input_func(input);
+    create_track(9, 29, SCREEN_ROWS - 5);
+    create_platform(9, 3, SCREEN_ROWS - 5);
     //set_player_obj(skull_obj);
     engine_run();
     destroy_animation(state_left_anim);
