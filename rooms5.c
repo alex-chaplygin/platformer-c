@@ -147,6 +147,20 @@ void room_5_1(int *map)
     }
 }
 
+/* Сквозной коридор с лестницей на верхний этаж. */
+void room_5_2(int *map)
+{
+    room_4_2(map);
+}
+
+/* Верёвки свисают в боковые пролёты по сторонам центральной лестницы. */
+void room_5_3(int *map)
+{
+    room_3_4(map);
+    build_rope(map, 11, 5, 12);
+    build_rope(map, 28, 5, 12);
+}
+
 /**
  * @brief Строит комнату 5-4 с платформой над углублением с лавой.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
@@ -191,6 +205,13 @@ void room_5_4(int *map)
     map_fill_tiles(map, 0, 22, SCREEN_COLS, SCREEN_ROWS - 22, TILE_WALL);
     map_fill_tiles(map, 5, 9, 3, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 32, 9, 3, 1, TILE_HALF_WALL);
+}
+
+/* Колонна поддерживает средний уступ над нижним проходом. */
+void room_5_5(int *map)
+{
+    room_2_3(map);
+    map_fill_tiles(map, 25, 15, 1, 5, TILE_WALL);
 }
 
 /**
@@ -354,4 +375,11 @@ void room_5_8(int *map)
     map_fill_chessorder(map, 24, 22, 13, 1, lava_top, 5);
     map_fill_chessorder(map, 4, 23, 11, 1, lava_bottom, 5);
     map_fill_chessorder(map, 25, 23, 11, 1, lava_bottom, 5);
+}
+
+/* Верёвка ведёт от потолка к уступу слева от шипов. */
+void room_5_9(int *map)
+{
+    room_4_4(map);
+    build_rope(map, 10, 5, 11);
 }
