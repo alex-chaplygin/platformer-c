@@ -1,19 +1,27 @@
 #ifndef GRAPHICS_H
 #define GRAPHICS_H
 
+#include "font.h"
+
 enum {
     /// Одиночное изображение
     SPRITE,
     /// Анимация
-    ANIMATION
+    ANIMATION,
+    /// Текст
+    TEXT
 };
 
 typedef struct sprite_t
 {
     int type; // тип спрайта
     union {
-	image_t *im; // указатель на изображение спрайта
-	animation_t *anim; // указатель на анимацию
+	    image_t *im; // указатель на изображение спрайта
+	    animation_t *anim; // указатель на анимацию
+        struct {
+            font_t *font; // указатель на шрифт
+            char *text;   // текст для вывода
+        };
     };
     int x; // координата x спрайта
     int y; // координата y спрайта             
@@ -24,6 +32,8 @@ typedef struct sprite_t
 
 sprite_t *add_sprite(image_t *im, int x, int y, int z);
 sprite_t *add_animation(animation_t *a, int x, int y, int z);
+sprite_t *add_text_sprite(font_t *f, char *text, int x, int y, int z);
+void set_text(sprite_t *s, char *text);
 void set_tiles(int w, int h, char *file_name);
 void set_screen(int *screen, int cols, int rows);
 void set_screen1(int *screen);
