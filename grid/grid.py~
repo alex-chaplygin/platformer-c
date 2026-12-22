@@ -1,0 +1,10 @@
+from PIL import Image
+
+rows = 25
+cols = 40
+tile = 8
+transparent = (255, 255, 255, 0)
+
+image = Image.new("RGB", ((cols + 2) * tile, (rows + 2) * tile) , transparent)
+
+image.save("grid.png")

@@ -1,6 +1,20 @@
-SRC=main.o graphics.o image.o backend.o animation.o
-LDFLAGS=-lSDL2 -lSDL2_image
+SRC=generator.o main.o rooms.o rooms3.o rooms4.o rooms5.o rooms6.o rooms7.o rooms8.o rooms9.o rooms10.o skull.o plat.o player.o spider.o snake.o items.o
+LIB=engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
+LDFLAGS=-L./engine -lengine -lSDL2 -lSDL2_image -lm
 CFLAGS=-g
 
-/tmp/platformer: $(SRC)
-	gcc $^ -o $@ $(LDFLAGS)
+/tmp/platformer: $(SRC) $(LIB)
+	make -C engine
+	gcc -o $@ $(SRC) $(LDFLAGS)
+
+$(LIB):
+	make -C engine
+
+run: /tmp/platformer
+	DBUS_FATAL_WARNINGS=0 /tmp/platformer
+
+tags:
+	etags *.c *.h engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
+
+clean:
+	rm *.o engine/*.o engine/audio/*.o
