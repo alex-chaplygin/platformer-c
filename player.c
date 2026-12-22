@@ -53,3 +53,12 @@ int player_register_states()
         && add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8)
         && add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8);
 }
+/**
+ * Однократное действие при попадании игрока в огонь (состояние PLAYER_FIRE).
+ * Останавливает горизонтальное движение и задает угольку скорость подъема вверх.
+ * @param obj указатель на объект игрока
+ */
+void player_fire_first(object_t *obj)
+{
+    set_velocity(obj, vec3_create(0, 2, 0));
+}
