@@ -2,10 +2,9 @@ enum {
     TILE_EMPTY,
     TILE_WALL,
     TILE_HALF_WALL,
-    TILE_PLATFORM,
     TILE_ROPE_START,
     TILE_ROPE,
-    TILE_BLUE_DOOR,
+    TILE_DOOR,
     TILE_TRACK_START,
     TILE_TRACK,
     TILE_TRACK_END,
@@ -18,23 +17,28 @@ enum {
     TILE_TRACK_START_4,
     TILE_TRACK_4,
     TILE_TRACK_END_4,
+    TILE_PLATFORM,
     TILE_PLATFORM_2,
     TILE_PLATFORM_3,    
+    TILE_PLATFORM_4,
+    TILE_BLUE_DOOR,
+    TILE_RED_DOOR,
     TILE_LADDER_LEFT,
     TILE_LADDER_RIGHT,
+    TILE_LADDER_TOP_LEFT,   ///< Левая половина верхушки лестницы в кладке
+    TILE_LADDER_TOP_RIGHT,  ///< Правая половина верхушки лестницы в кладке
     TILE_COL_LEFT,
     TILE_COL_RIGHT,
     TILE_FIRE_1,
     TILE_FIRE_2,
-    TILE_LADDER_TOP_LEFT,   ///< Левая половина верхушки лестницы в кладке
-    TILE_LADDER_TOP_RIGHT,  ///< Правая половина верхушки лестницы в кладке
-    TILE_BRIDGE,
     TILE_FIRE_3,
     TILE_FIRE_4,
-    TILE_LAVA_BRICK_1,
-    TILE_LAVA_BRICK_2,
-    TILE_LAVA,
-    TILE_LAVA_BRICK_3,
+    TILE_FIRE_5,
+    TILE_FIRE_6,
+    TILE_FIRE_7,
+    TILE_FIRE_8,
+    TILE_LASER_1,
+    TILE_LASER_2,
 };
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
@@ -49,3 +53,4 @@ void build_rope(int *map, int x, int y, int length);
 void build_track(int *map, int x, int y, int length);
 void build_door(int *map, int x, int y, int length);
 void build_stairs(int *map, int x, int y, int length);
+void build_wall_stairs(int *map, int x, int y, int length);
