@@ -32,10 +32,18 @@ void room_6_3(int *map);
 void room_6_8(int *map);
 void room_6_10(int *map);
 
+void room_7_1(int *map);
 void room_7_2(int *map);
 void room_7_3(int *map);
 void room_7_4(int *map);
+void room_7_5(int *map);
+void room_7_6(int *map);
+void room_7_7(int *map);
+void room_7_8(int *map);
+void room_7_9(int *map);
 void room_7_10(int *map);
+void room_7_11(int *map);
+void room_7_12(int *map);
 void room_7_13(int *map);
 
 void room_8_1(int *map);
