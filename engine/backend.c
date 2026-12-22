@@ -5,7 +5,7 @@
 
 SDL_Window   *window   = NULL; // указатель на окно
 SDL_Renderer *renderer = NULL; // указатель на рендерер
-Uint32 frame_delay = 1000 / 60; // задержка в миллисекундах для обновления окна 
+Uint32 frame_delay = 1000 / 60; // задержка в миллисекундах для обновления окна
 Uint32 last_frame_time = 0; // ремя с начала последнего кадра
 int quit_flag = 0; // флаг выхода из программы
 int window_width;
@@ -19,12 +19,13 @@ void (*key_up_func)(char) = NULL;
  * @brief Создает окно с заданной шириной и высотой.
  * @param width Значение ширины окна.
  * @param height Значение высоты окна.
+ * @param title Заголовок окна.
  */
-void create_window(int width, int height)
+void create_window(int width, int height, char *title)
 {
-    SDL_Init(SDL_INIT_VIDEO);
+    SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER);
     IMG_Init(IMG_INIT_PNG);
-    window = SDL_CreateWindow("Platformer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WINDOW_SHOWN);
+    window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, SDL_WINDOW_SHOWN);
     window_width = width;
     window_height = height;
     if (!window) {
@@ -39,7 +40,7 @@ void create_window(int width, int height)
     }
     last_frame_time = SDL_GetTicks();
 }
- 
+
 /**
  * @brief Уничтожает окно и освобождает ресурсы.
  */
@@ -56,12 +57,12 @@ void destroy_window()
  * @param fps Fps, который задаёт пользователь.
  */
 void set_fps(int fps) {
-    if (fps <= 0) 
+    if (fps <= 0)
         fps = 60;
     frame_delay = 1000 / fps;
 }
 
-/** 
+/**
  * Задать функцию нажатия клавиши
  *
  * @param func функция
@@ -71,7 +72,7 @@ void set_key_down(void (*func)(char))
     key_down_func = func;
 }
 
-/** 
+/**
  * Задать функцию отпускания клавиши
  *
  * @param func функция
@@ -79,6 +80,40 @@ void set_key_down(void (*func)(char))
 void set_key_up(void (*func)(char))
 {
     key_up_func = func;
+}
+
+// обработчик таймера, вызывается в отдельном потоке SDL
+static Uint32 SDLCALL timer_callback(Uint32 interval, void *data)
+{
+    int (*callback)(int, void *) = data;
+    int next = callback(interval, NULL);
+    if (next <= 0)
+        return 0;
+    return next;
+}
+
+/**
+ * Создать таймер
+ *
+ * @param interval интервал в миллисекундах
+ * @param callback обработчик, возвращает следующий интервал или 0
+ * @return номер таймера или 0 при ошибке
+ */
+int set_timer(int interval, int (*callback)(int, void *))
+{
+    if (interval <= 0 || callback == NULL)
+        return 0;
+    return SDL_AddTimer(interval, timer_callback, callback);
+}
+
+/**
+ * Удалить таймер по номеру
+ *
+ * @param id номер таймера
+ */
+void remove_timer(int id)
+{
+    SDL_RemoveTimer(id);
 }
 
 /**
@@ -127,7 +162,7 @@ void draw_part_image(image_t *im, int part_x, int part_y, int part_w, int part_h
     SDL_RenderCopy(renderer, (SDL_Texture*)im->data, &part, &place);
 }
 
-/** 
+/**
  * Установить область отсечения
  *
  * @param x координата x левого вернего угла области
