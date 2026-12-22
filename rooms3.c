@@ -1,4 +1,5 @@
 #include "generator.h"
+#include "rooms.h"
 
 /**
  * @brief Создает первую комнату третьего уровеня игры
@@ -8,14 +9,8 @@
  */
 void room_3_1(int *map)
 {
-	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
-	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
-	map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
-	map_fill_chessorder(map, 0, 4, SCREEN_COLS, 1, tiles, 2);
-	map_fill_tiles(map, 0, 9, 19, 17, TILE_WALL);
-	build_stairs(map, 19, 9, SCREEN_ROWS - 9);
-	map_fill_tiles(map, 21, 9, SCREEN_COLS - 21, 17, TILE_WALL);
-	map_fill_tiles(map, 10, 4, 1, 8, TILE_WALL);
+	room_3_3(map);
+    map_fill_tiles(map, 10, 4, 1, 8, TILE_WALL);
 }
 
 /**
@@ -26,7 +21,6 @@ void room_3_1(int *map)
  */
 void room_3_2(int *map)
 {
-	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
 	map_fill_tiles(map, 0, 0, 18, 4, TILE_WALL);
@@ -78,18 +72,27 @@ void room_3_2(int *map)
 
 	build_track(map, 20, 19, 10);
 
-	map_fill_chessorder(map, 14, 13, 15, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 14, 12, 15, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 14, 11, 3, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 19, 11, 3, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 24, 11, 3, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 8, 16, 2, 3, tiles_fire, 2);
-	map_fill_chessorder(map, 11, 16, 2, 3, tiles_fire, 2);
-	map_fill_chessorder(map, 5, 23, 2, 1, tiles_fire, 2);
+	for (int row = 0; row < 2; row++)
+		fill_lava(map, 14, 13 - row, 15, 0);
+
+	for (int x = 14; x < 29; x += 5) {
+		fill_flames(map, x, 11, 3, 0);
+		fill_flames(map, x + 3, 12, 2, 0);
+	}
+
+	for (int row = 0; row < 2; row++) {
+		fill_lava(map, 8, 18 - row, 2, 0);
+		fill_lava(map, 11, 18 - row, 2, 0);
+	}
+	fill_flames(map, 8, 16, 2, 0);
+	fill_flames(map, 11, 16, 2, 0);
+	fill_flames(map, 5, 23, 2, 0);
 
 	build_door(map, 27, 15, 4);
 
 	map_fill_tiles(map, 18, 15, 1, 1, TILE_COL_RIGHT);
+
+    
 }
 
 /**
@@ -117,7 +120,6 @@ void room_3_3(int *map)
  */
 void room_3_4(int *map)
 {
-	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
 	map_fill_tiles(map, 0, 0, 19, 4, TILE_WALL);
@@ -160,10 +162,18 @@ void room_3_4(int *map)
 	build_stairs(map, 35, 9, 14);
 	build_stairs(map, 19, 21, 4);
 
-	map_fill_chessorder(map, 17, 12, 2, 3, tiles_fire, 2);
-	map_fill_chessorder(map, 21, 12, 2, 3, tiles_fire, 2);
-	map_fill_chessorder(map, 14, 23, 3, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 23, 23, 3, 1, tiles_fire, 2);
+	for (int row = 0; row < 2; row++) {
+		fill_lava(map, 17, 14 - row, 2, 0);
+		fill_lava(map, 21, 14 - row, 2, 0);
+	}
+	fill_flames(map, 17, 12, 2, 0);
+	fill_flames(map, 21, 12, 2, 0);
+
+	fill_flames(map, 14, 22, 3, 0);
+	fill_flames(map, 23, 22, 3, 0);
+	fill_lava(map, 14, 23, 3, 0);
+	fill_lava(map, 23, 23, 3, 0);
+
 
 	map_fill_tiles(map, 31, 18, 1, 1, TILE_COL_RIGHT);
 }
@@ -176,12 +186,6 @@ void room_3_4(int *map)
  */
 void room_3_5(int *map)
 {
-	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
-	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
-	map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
-	map_fill_chessorder(map, 0, 4, SCREEN_COLS, 1, tiles, 2);
-	map_fill_tiles(map, 0, 9, 19, 17, TILE_WALL);
-	build_stairs(map, 19, 9, SCREEN_ROWS - 9);
-	map_fill_tiles(map, 21, 9, SCREEN_COLS - 21, 17, TILE_WALL);
-	map_fill_tiles(map, 36, 4, 1, 8, TILE_WALL);
+	room_3_3(map);
+        map_fill_tiles(map, 36, 4, 1, 8, TILE_WALL);
 }

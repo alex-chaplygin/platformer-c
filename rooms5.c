@@ -2,40 +2,6 @@
 #include "rooms.h"
 
 /**
- * @brief Заполняет участок строки повтором из четырёх тайлов пламени.
- * Участок должен целиком помещаться в матрице.
- * @param map Указатель на матрицу тайлов.
- * @param x Начальный столбец участка.
- * @param y Строка участка.
- * @param width Ширина участка в тайлах.
- * @param phase Неотрицательный сдвиг узора от начала участка.
- */
-static void fill_flames(int *map, int x, int y, int width, int phase)
-{
-    const int tiles[] = { TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3, TILE_FIRE_4 };
-    for (int col = 0; col < width; col++)
-	map_set_tile(map, y, x + col, tiles[(col + phase) % 4]);
-}
-
-/**
- * @brief Заполняет участок строки повтором из пяти тайлов лавы и кладки.
- * Участок должен целиком помещаться в матрице.
- * @param map Указатель на матрицу тайлов.
- * @param x Начальный столбец участка.
- * @param y Строка участка.
- * @param width Ширина участка в тайлах.
- * @param phase Неотрицательный сдвиг узора относительно столбца карты.
- */
-static void fill_lava(int *map, int x, int y, int width, int phase)
-{
-    const int tiles[] = {
-        TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2, TILE_LAVA_BRICK_1, TILE_LAVA, TILE_LAVA_BRICK_3,
-    };
-    for (int col = x; col < x + width; col++)
-	map_set_tile(map, y, col, tiles[(col + phase) % 5]);
-}
-
-/**
  * @brief Размещает полосу шипов второго вида шириной семь тайлов.
  * Участок должен целиком помещаться в матрице.
  * @param map Указатель на матрицу тайлов.

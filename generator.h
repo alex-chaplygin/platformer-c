@@ -49,3 +49,5 @@ void build_rope(int *map, int x, int y, int length);
 void build_track(int *map, int x, int y, int length);
 void build_door(int *map, int x, int y, int length);
 void build_stairs(int *map, int x, int y, int length);
+void fill_flames(int *map, int x, int y, int width, int phase);
+void fill_lava(int *map, int x, int y, int width, int phase);
