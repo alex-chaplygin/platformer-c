@@ -18,7 +18,6 @@
 #include "spider.h"
 #include "snake.h"
 #include "items.h"
-#include "lives.h"
 
 #define TILE_SIZE 32 
 #define MAX_FLOOR 10
@@ -40,7 +39,7 @@ map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     {room_1_1},
     {room_2_1, room_2_2, room_2_3},
     {room_3_1, room_3_2, room_3_3, room_3_4, room_3_5},
-    { room_4_1, room_4_2, room_4_3, room_4_4, room_4_5 },
+    { room_4_1, room_4_2, room_4_3, room_4_4, room_4_5, room_4_6, room_4_7 },
     { [0] = room_5_1, [3] = room_5_4, [5] = room_5_6, [6] = room_5_7, [7] = room_5_8 },
     { [0] = room_6_1, [2] = room_6_3, [7] = room_6_8, [9] = room_6_10 },
     { [1] = room_7_2, [2] = room_7_3, [3] = room_7_4, [9] = room_7_10, [12] = room_7_13 },
@@ -149,13 +148,6 @@ void key_pressed(char key)
 	object_set_state(player_obj, PLAYER_ENEMY);
     else if (key == 'p')
 	object_set_state(player_obj, PLAYER_SPLAT);
-        else if (key == '=' || key == '+') {
-	add_life();
-	printf("lives: %d\n", lives_count());
-    } else if (key == '-') {
-	remove_life();
-	printf("lives: %d\n", lives_count());
-    }
 }
 
 /** 
@@ -213,8 +205,6 @@ int main(int argc, char *argv[])
     init_spider();
     init_snake();
     init_items();
-    init_lives();
-    printf("lives: %d\n", lives_count());
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
     skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
     player_obj = create_object(PLAYER_ID, vec3_create(140, 140, 1), PLAYER_STAND_RIGHT);

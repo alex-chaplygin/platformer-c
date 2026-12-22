@@ -35,7 +35,11 @@ enum {
     TILE_LAVA_BRICK_2,
     TILE_LAVA,
     TILE_LAVA_BRICK_3,
+    TILE_RED_DOOR,          ///< Красная дверь
+    TILE_DARK_BLUE_DOOR,    ///< Синяя дверь
+    TILE_CHAIN,             ///< Фиолетовая цепь
 };
+
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
 
@@ -49,3 +53,4 @@ void build_rope(int *map, int x, int y, int length);
 void build_track(int *map, int x, int y, int length);
 void build_door(int *map, int x, int y, int length);
 void build_stairs(int *map, int x, int y, int length);
+void map_mirror(int *map);

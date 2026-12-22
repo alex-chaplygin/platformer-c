@@ -27,7 +27,7 @@ void map_fill_tiles(int *map, int x, int y, int fill_width, int fill_height, int
     for (int row = y; row < y + fill_height; row++)
         for (int col = x; col < x + fill_width; col++)
             if (row >= 0 && row < SCREEN_ROWS && col >= 0 && col < SCREEN_COLS)
-		map_set_tile(map, row, col, tile);
+                map_set_tile(map, row, col, tile);
 }
 
 /**
@@ -46,9 +46,10 @@ void map_fill_chessorder(int *map, int x, int y, int fill_width, int fill_height
         for (int col = x; col < x + fill_width; col++)
             if (row >= 0 && row < SCREEN_ROWS && col >= 0 && col < SCREEN_COLS) {
                 int index = ((row - y) + (col - x)) % tile_count;
-		map_set_tile(map, row, col, tiles[index]);
-	    }
+                map_set_tile(map, row, col, tiles[index]);
+            }
 }
+
 /**
  * @brief Создает платформу на карте
  * @param map Указатель на карту
@@ -62,6 +63,7 @@ void build_platform(int *map, int x, int y, int length)
         return;
     map_fill_tiles(map, x, y, length, 1, TILE_PLATFORM);
 }
+
 /**
  * @brief Создает веревку на карте
  * @param map Указатель на карту
@@ -77,6 +79,7 @@ void build_rope(int *map, int x, int y, int length)
     if (length > 1) 
         map_fill_tiles(map, x, y + 1, 1, length - 1, TILE_ROPE);
 }
+
 /**
  * @brief Создает шипы на карте
  * @param map Указатель на карту
@@ -92,8 +95,9 @@ void build_track(int *map, int x, int y, int length)
     if (length > 2) 
         map_fill_tiles(map, x + 1, y, length - 2, 1, TILE_TRACK);
     if (length >= 2)
-	map_set_tile(map, y, x + length - 1, TILE_TRACK_END);
+        map_set_tile(map, y, x + length - 1, TILE_TRACK_END);
 }
+
 /**
  * @brief Создает дверь на карте
  * @param map Указатель на карту
@@ -111,8 +115,8 @@ void build_door(int *map, int x, int y, int length)
 /**
  * @brief Создает лестницу на карте
  * @param map Указатель на карту
- * @param x Координата X двери
- * @param y Координата Y двери
+ * @param x Координата X лестницы
+ * @param y Координата Y лестницы
  * @param length Высота лестницы
  */
 void build_stairs(int *map, int x, int y, int length)
@@ -124,5 +128,49 @@ void build_stairs(int *map, int x, int y, int length)
     if (y > 0) {
         map_fill_tiles(map, x, y, 1, 1, TILE_LADDER_TOP_LEFT);
         map_fill_tiles(map, x + 1, y, 1, 1, TILE_LADDER_TOP_RIGHT);
+    }
+}
+
+/**
+ * @brief Зеркально отражает построенную комнату по горизонтали
+ * @param map Указатель на карту
+ */
+void map_mirror(int *map)
+{
+    for (int row = 0; row < SCREEN_ROWS; row++) {
+        for (int col = 0; col < SCREEN_COLS / 2; col++) {
+            int other = SCREEN_COLS - 1 - col;
+            int tmp = map[row * SCREEN_COLS + col];
+            map_set_tile(map, row, col, map[row * SCREEN_COLS + other]);
+            map_set_tile(map, row, other, tmp);
+        }
+        for (int col = 0; col < SCREEN_COLS; col++) {
+            switch (map[row * SCREEN_COLS + col]) {
+            case TILE_LADDER_LEFT:
+                map_set_tile(map, row, col, TILE_LADDER_RIGHT);
+                break;
+            case TILE_LADDER_RIGHT:
+                map_set_tile(map, row, col, TILE_LADDER_LEFT);
+                break;
+            case TILE_LADDER_TOP_LEFT:
+                map_set_tile(map, row, col, TILE_LADDER_TOP_RIGHT);
+                break;
+            case TILE_LADDER_TOP_RIGHT:
+                map_set_tile(map, row, col, TILE_LADDER_TOP_LEFT);
+                break;
+            case TILE_COL_LEFT:
+                map_set_tile(map, row, col, TILE_COL_RIGHT);
+                break;
+            case TILE_COL_RIGHT:
+                map_set_tile(map, row, col, TILE_COL_LEFT);
+                break;
+            case TILE_TRACK_START:
+                map_set_tile(map, row, col, TILE_TRACK_END);
+                break;
+            case TILE_TRACK_END:
+                map_set_tile(map, row, col, TILE_TRACK_START);
+                break;
+            }
+        }
     }
 }
