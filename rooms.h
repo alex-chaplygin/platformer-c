@@ -28,9 +28,14 @@ void room_5_9(int *map);
 
 /// Генераторы комнат шестого этажа
 void room_6_1(int *map);
+void room_6_2(int *map);
 void room_6_3(int *map);
+void room_6_4(int *map);
+void room_6_5(int *map);
+void room_6_7(int *map);
 void room_6_8(int *map);
 void room_6_10(int *map);
+void room_6_11(int *map);
 
 void room_7_2(int *map);
 void room_7_3(int *map);
