@@ -19,6 +19,8 @@ map_t *get_map(int row, int col);
 void add_object(object_t *obj);
 void remove_object(object_t *obj);
 void engine_run();
+int get_tile(int wx, int wy);
+int get_vector_tile(int x, int y, int vx, int vy);
 
 extern int map_width;
 extern int map_height;

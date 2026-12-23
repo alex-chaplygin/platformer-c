@@ -18,6 +18,7 @@
 #include "spider.h"
 #include "snake.h"
 #include "items.h"
+#include "input.h"
 
 #define TILE_SIZE 32 
 #define MAX_FLOOR 10
@@ -88,69 +89,13 @@ void set_cur_screen()
     }
 }
 
-/** 
- * Обработка нажатия клавиши
- *
- * @param key клавиша
- */
-void key_pressed(char key)
-{
-    if (key == 'a') {
-	object_set_state(skull_obj, SKULL_LEFT);
-	object_set_state(player_obj, PLAYER_WALK_LEFT);
-    } else if (key == 'd') {
-	object_set_state(skull_obj, SKULL_RIGHT);
-	object_set_state(player_obj, PLAYER_WALK_RIGHT);
-    } else if (key == 'w') {
-	object_set_state(skull_obj, SKULL_STAND);
-	set_velocity(skull_obj, vec3_create(0, -SKULL_SPEED, 0));
-	object_set_state(player_obj, PLAYER_LADDER);
-    } else if (key == 's') {
-	object_set_state(skull_obj, SKULL_STAND);
-	set_velocity(skull_obj, vec3_create(0, SKULL_SPEED, 0));
-	object_set_state(player_obj, PLAYER_ROPE);
-    } else if (key == 'i') {
-	cur_floor--;
-	set_cur_screen();
-    } else if (key == 'k') {
-	cur_floor++;
-	set_cur_screen();
-    } else if (key == 'j') {
-	cur_room--;
-	set_cur_screen();
-    } else if (key == 'l') {     
-	cur_room++;
-	set_cur_screen();
-    } else if (key == ' ') {
-	if (skull_obj->v.x > 0)
-	    object_set_state(player_obj, PLAYER_JUMP_RIGHT);
-	else
-	    object_set_state(player_obj, PLAYER_JUMP_LEFT);
-    } else if (key == 'f')
-	object_set_state(player_obj, PLAYER_FIRE);
-    else if (key == 'e')
-	object_set_state(player_obj, PLAYER_ENEMY);
-    else if (key == 'p')
-	object_set_state(player_obj, PLAYER_SPLAT);
-}
-
-/** 
- * Отпускание клавиши
- *
- * @param key символ
- */
-void key_released(char key)
-{
-    object_set_state(skull_obj, SKULL_STAND);
-    set_velocity(skull_obj, vec3_create(0, 0, 0));
-}
-
 #define ADD_OBJECT(id, state, x, y) add_object(create_object(id, vec3_create((x), (y), 1), (state)));    
 
 int main(int argc, char *argv[]) 
 {
     create_window(1280, 800);
     set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
+    
     room_1_1(screen);
     set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
 
@@ -175,7 +120,7 @@ int main(int argc, char *argv[])
     init_items();
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
     skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
-    player_obj = create_object(PLAYER_ID, vec3_create(140, 140, 1), PLAYER_STAND_RIGHT);
+    player_obj = create_object(PLAYER_ID, vec3_create(240, 640, 1), PLAYER_STAND_RIGHT);
     ADD_OBJECT(SNAKE_ID, SNAKE_LEFT, 760, 520);
     ADD_OBJECT(BLUE_KEY_ID, ITEM_BLUE_KEY, 100, 200);
     ADD_OBJECT(RED_KEY_ID, ITEM_RED_KEY, 200, 200);
@@ -184,18 +129,20 @@ int main(int argc, char *argv[])
     ADD_OBJECT(TORCH_ID, ITEM_TORCH, 500, 200);
     ADD_OBJECT(AMULET_ID, ITEM_AMULET, 600, 200);
     
+    
     world_init(2, 2);
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
-    /*set_map(screen, 0, 0);
-    set_map(screen, 0, 1);
+    map_t* room1 = create_map(screen);
+    set_map(room1, 0, 0);
+    /*set_map(screen, 0, 1);
     set_map(screen, 1, 0);
     set_map(screen, 1, 1);*/
     add_object(skull_obj);
     object_t *spider = create_object(SPIDER_ID, vec3_create(840, 140, 1), SPIDER_HORIZ);
     set_velocity(spider, vec3_create(0, SKULL_SPEED, 0));
     add_object(spider);
-    set_key_down(key_pressed);
-    set_key_up(key_released);
+    set_key_down(mont_key_down);
+    set_key_up(mont_key_up);
     create_track(9, 29, SCREEN_ROWS - 5);
     create_platform(9, 3, SCREEN_ROWS - 5);
     //set_player_obj(skull_obj);

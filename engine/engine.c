@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include "engine.h"
 
+#define TILE_SIZE 32 
+
 /// матрица мира: world_rows * world_cols указателей на карты
 map_t **maps = NULL;
 /// число строк в матрице карт
@@ -109,6 +111,37 @@ void add_object(object_t *obj)
 void remove_object(object_t *obj)
 {
     list_remove_object(objects, obj);
+}
+
+/** 
+ * получить тайл по мировым координатам
+ *
+ * @param wx, wy мировые координаты
+ */
+int get_tile(int wx, int wy)
+{
+	if (wx <= 0 || wy <= 0 || map_width <= 0 || map_height <= 0)
+        return 0;
+	int map_col = wx / (map_width * TILE_SIZE);
+	int map_row = wy / (map_height * TILE_SIZE);
+	if (map_col > world_cols || map_row > world_rows)
+        return 0;
+	int x = wx % (map_width * TILE_SIZE);
+	int y = wy % (map_height * TILE_SIZE);
+	return get_map_tile(get_map(map_col, map_row), x, y);
+}
+   
+/**
+ * @brief Возвращает тайл карты в конце вектора, начало которого - точка (x, y).
+ * @param x Начало вектора, глобальная координата x в пикселях.
+ * @param y Начало вектора, глобальная координата y в пикселях.
+ * @param vx Компонента вектора по x.
+ * @param vy Компонента вектора по y.
+ * @return Код тайла или 0 (пустота), если точка за пределами карты.
+ */
+int get_vector_tile(int x, int y, int vx, int vy)
+{
+	return get_tile(x + vx, y + vy);
 }
 
 /**
