@@ -106,18 +106,20 @@ void room_5_1(int *map)
     map_fill_tiles(map, 20, 9, 3, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 25, 9, 3, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 20, 14, 9, 1, TILE_HALF_WALL);
-    map_fill_tiles(map, 8, 5, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 7, 6, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 6, 7, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 5, 8, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 19, 10, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 19, 15, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 35, 10, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 36, 11, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 8, 5, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 7, 6, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 6, 7, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 5, 8, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 19, 10, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 19, 15, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 35, 10, 1, 1, TILE_COL_LEFT);
+    map_fill_tiles(map, 36, 11, 1, 1, TILE_COL_LEFT);
     map_fill_tiles(map, 27, 21, 2, 1, TILE_BRIDGE);
     map_fill_tiles(map, 30, 21, 2, 1, TILE_BRIDGE);
     build_short_track(map, 28, 9);
     build_track(map, 21, 20, 3);
+    build_rope(map, 32, 13, 3);
+    build_rope(map, 35, 15, 3);
 
     fill_flames(map, 16, 11, 2, 2);
     fill_flames(map, 15, 12, 1, 2);
@@ -145,6 +147,21 @@ void room_5_1(int *map)
         map_set_tile(map, y + 1, x, TILE_LAVA_BRICK_1);
         map_set_tile(map, y + 1, x + 1, TILE_LAVA);
     }
+}
+
+/* Верёвки свисают в боковые пролёты по сторонам центральной лестницы. */
+void room_5_2(int *map)
+{
+    room_3_4(map);
+	map_fill_tiles(map, 19, 21, 2, 4, TILE_WALL);
+    map_fill_tiles(map, 31, 18, 1, 1, TILE_EMPTY);
+}
+
+/* Сквозной коридор с лестницей на верхний этаж. */
+void room_5_3(int *map)
+{
+    room_3_3(map);
+    map_fill_tiles(map, 19, 9, 2, SCREEN_ROWS - 9, TILE_WALL);
 }
 
 /**
@@ -193,6 +210,14 @@ void room_5_4(int *map)
     map_fill_tiles(map, 32, 9, 3, 1, TILE_HALF_WALL);
 }
 
+/* Колонна поддерживает средний уступ над нижним проходом. */
+void room_5_5(int *map)
+{
+    room_3_5(map);
+    map_fill_tiles(map, 19, 9, 2, 31, TILE_WALL);
+	map_fill_tiles(map, 39, 4, 1, 8, TILE_WALL);
+}
+
 /**
  * @brief Строит комнату 5-6 с тремя ярусами шипов над лавой.
  * @param map Указатель на матрицу тайлов размером SCREEN_ROWS × SCREEN_COLS.
@@ -223,7 +248,7 @@ void room_5_6(int *map)
         build_short_track(map, 12, y);
         map_fill_tiles(map, 19, y, 2, 1, TILE_BRIDGE);
         build_track(map, 21, y, 7);
-        build_short_track(map, 30, y);
+        build_track(map, 30, y, 7);
     }
     for (int y = 9; y <= 14; y += 5) {
         map_fill_tiles(map, 2, y, 1, 1, TILE_HALF_WALL);
@@ -246,6 +271,8 @@ void room_5_7(int *map)
 {
     map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
     map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
+    map_fill_tiles(map, 18, 3, 1, 1, TILE_EMPTY);
+    map_fill_tiles(map, 21, 3, 1, 1, TILE_EMPTY);
     map_fill_tiles(map, 6, 4, 3, 1, TILE_WALL);
     map_fill_tiles(map, 16, 4, 1, 1, TILE_WALL);
     map_fill_tiles(map, 23, 4, 1, 1, TILE_WALL);
@@ -274,10 +301,15 @@ void room_5_7(int *map)
     map_fill_tiles(map, 31, 9, 6, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 13, 13, 3, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 22, 13, 4, 1, TILE_HALF_WALL);
-    map_fill_tiles(map, 5, 10, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 4, 11, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 19, 14, 1, 1, TILE_COL_LEFT);
+    map_fill_tiles(map, 5, 10, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 4, 11, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 19, 14, 1, 1, TILE_COL_RIGHT);
     map_fill_tiles(map, 9, 15, 3, 1, TILE_PLATFORM);
+
+    build_rope(map, 32, 9, 12);
+    build_rope(map, 35, 9, 10);
+    build_door(map, 21, 14, 4);
+    build_door(map, 26, 14, 4);
 
     fill_flames(map, 3, 19, 3, 2);
     fill_flames(map, 15, 19, 2, 3);
@@ -335,10 +367,11 @@ void room_5_8(int *map)
     map_fill_tiles(map, 9, 9, 22, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 2, 14, 13, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 23, 14, 15, 1, TILE_HALF_WALL);
-    map_fill_tiles(map, 1, 10, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 1, 15, 1, 1, TILE_COL_LEFT);
-    map_fill_tiles(map, 38, 10, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 38, 15, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 1, 10, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 1, 15, 1, 1, TILE_COL_RIGHT);
+    map_fill_tiles(map, 38, 10, 1, 1, TILE_COL_LEFT);
+    map_fill_tiles(map, 38, 15, 1, 1, TILE_COL_LEFT);
+    build_rope(map, 18, 11, 7);
 
     int left_flames[] = { TILE_FIRE_2, TILE_FIRE_2, TILE_FIRE_4, TILE_FIRE_3 };
     int right_flames[] = { TILE_FIRE_3, TILE_FIRE_2, TILE_FIRE_2, TILE_FIRE_4 };
@@ -354,4 +387,12 @@ void room_5_8(int *map)
     map_fill_chessorder(map, 24, 22, 13, 1, lava_top, 5);
     map_fill_chessorder(map, 4, 23, 11, 1, lava_bottom, 5);
     map_fill_chessorder(map, 25, 23, 11, 1, lava_bottom, 5);
+}
+
+/* Верёвка ведёт от потолка к уступу слева от шипов. */
+void room_5_9(int *map)
+{
+    room_2_3(map);
+    map_fill_tiles(map, 31, 16, 1, 1, TILE_EMPTY);
+    map_fill_tiles(map, 32, 17, 1, 1, TILE_EMPTY);
 }
