@@ -50,6 +50,11 @@ enum {
     ITEM_TORCH,			/**< Факел */
     ITEM_SWORD,			/**< Меч */
     ITEM_AMULET,		/**< Амулет */
+    PLAYER_COLUMN,              /**< скользит по колонне */
 };
 
 #define SKULL_SPEED 2 // Скорость черепа в состояниях
+
+#define TILE_SIZE 32 
+#define MAX_FLOOR 10
+#define MAX_ROOM 20
