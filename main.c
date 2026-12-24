@@ -184,10 +184,11 @@ void init_all_rooms()
 
 #define ADD_OBJECT(id, state, x, y) add_object(create_object(id, vec3_create((x), (y), 1), (state)));    
 
-int main(int argc, char *argv[]) 
+/**
+ * Инициализация игры
+ */
+void init_game()
 {
-    create_window(1280, 800);
-    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
     room_1_1(screen);
     set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
 
@@ -219,6 +220,44 @@ int main(int argc, char *argv[])
     set_key_up(key_released);
     set_onchange_map(change_map);
     set_player_object(skull_obj);
+}
+
+int main(int argc, char *argv[])
+{
+    create_window(1280, 800);
+    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
+
+    world_init(1, 1);
+    set_map_size(SCREEN_COLS, SCREEN_ROWS);
+    map_t *map = room_1_1(screen);
+    if (!map)
+        return 1;
+    set_map(map, 0, 0);
+    init_skulls();
+
+    animation_t *a = get_state(SKULL_RIGHT)->animation;
+    if (!a || !get_state(SKULL_LEFT)->animation)
+        return 1;
+    int h = image_height(a->frames[0]);
+
+    // Верхняя площадка, пропасть слева и справа
+    vec3_t pos = vec3_create(18 * TILE_SIZE, 18 * TILE_SIZE - h, 1);
+    object_t *top = create_object(SKULL_ID, pos, SKULL_RIGHT);
+    if (!top)
+        return 1;
+    set_velocity(top, vec3_create(SKULL_SPEED, 0, 0));
+    map_add_object(map, top);
+
+    // Внизу между дверью и ступенькой
+    pos = vec3_create(3 * TILE_SIZE, 23 * TILE_SIZE - h, 1);
+    object_t *bottom = create_object(SKULL_ID, pos, SKULL_LEFT);
+    if (!bottom)
+        return 1;
+    set_velocity(bottom, vec3_create(-SKULL_SPEED, 0, 0));
+    map_add_object(map, bottom);
+
+    // Текущая карта определяется по положению верхнего черепа
+    set_player_object(top);
     engine_run();
     return 0;
 }
