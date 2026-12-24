@@ -16,3 +16,7 @@ test_forms: forms.o tests/forms.o
 # модульное тестирование списка объектов
 test_objects_list: objects_list.o tests/objects_list.o
 	gcc $^ -o /tmp/test_objects_list && /tmp/test_objects_list
+
+# модульное тестирование коллизий
+test_collision: collision.o tests/collision.o
+	gcc $^ -o /tmp/test_collision && /tmp/test_collision

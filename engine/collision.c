@@ -1,135 +1,100 @@
-#include <stdbool.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include "collision.h"
+#include <stdint.h>
+int num_object_types = 0; // количество типов объектов, для которых определены коллизии
+collision_func_t *obj_collisions = NULL; // массив функций коллизий между объектами
+collision_t *tile_collisions = NULL; // массив функций коллизий с тайлами
 
 /**
- * @brief Создаёт фигуру и копирует в неё переданные прямоугольники
- *
- * @param f Указатель на фигуру, в которую будут записаны данные
- * @param parts Массив прямоугольников для создания фигуры
- * @param count Количество прямоугольников в массиве
- * @return true, если фигура успешно создана, иначе false
+ * @brief Инициализирует массивы функций коллизий для объектов и тайлов.
+ * 
+ * @param num_obj_types количество типов объектов, для которых будут определены коллизии.
  */
-bool figure_create(figure_t *f, const rect_t parts[], int count)
+void init_collisions(int num_obj_types)
 {
-    if (f == NULL || count < 0)
-        return false;
-
-    if (count > 0 && parts == NULL)
-        return false;
-
-    f->parts = NULL;
-    f->count = 0;
-
-    if (count == 0)
-        return true;
-
-    f->parts = malloc(count * sizeof(rect_t));
-
-    if (f->parts == NULL)
-        return false;
-
-    for (int i = 0; i < count; i++) {
-        f->parts[i] = parts[i];
-    }
-
-    f->count = count;
-
-    return true;
-}
-/**
- * @brief Освобождает память, выделенную для прямоугольников фигуры
- *
- * @param f Указатель на фигуру, память которой нужно освободить
- */
-void figure_free(figure_t *f)
-{
-    if (f == NULL)
+    clear_collisions();
+    if (num_obj_types <= 0)
         return;
-
-    free(f->parts);
-
-    f->parts = NULL;
-    f->count = 0;
-}
-/**
- * @brief Проверяет правильность размеров прямоугольника
- *
- * @param r Указатель на проверяемый прямоугольник
- * @return true, если прямоугольник корректный, иначе false
- */
-bool rect_valid(const rect_t *r)
-{
-    if (r == NULL)
-        return false;
-
-    return r->w > 0 && r -> h > 0;
+    num_object_types = num_obj_types;
+    obj_collisions = (collision_func_t *)calloc(num_object_types * num_object_types, sizeof(collision_func_t));
+    tile_collisions = (collision_t *)calloc(num_object_types, sizeof(collision_t));
+    if (!obj_collisions || !tile_collisions)
+        clear_collisions();
 }
 
 /**
- * @brief Проверяет, пересекается ли прямоугольник хотя бы с одним прямоугольником массива
- *
- * @param r Указатель на проверяемый прямоугольник
- * @param set Массив прямоугольников, с которыми проверяется пересечение
- * @param count Количество прямоугольников в массиве
- * @return true, если найдено пересечение, иначе false
+ * @brief Устанавливает функцию коллизии для указанного типа тайла.
+ * 
+ * @param type тип тайла.
+ * @param func функция коллизии.
  */
-bool rect_intorset(const rect_t *r, const rect_t *set, int count)
+void set_tile_collision_func(int type, collision_t func)
 {
-    if (!rect_valid(r)|| set == NULL || count <= 0)
-        return false;
+    if (!tile_collisions || type < 0 || type >= num_object_types)
+        return;
+    tile_collisions[type] = func;
+}
 
-    for (int i = 0; i < count; i++)
-    {
-        if (r->x < set[i].x + set[i].w &&
-            r->x + r->w > set[i].x &&
-            r->y < set[i].y + set[i].h &&
-            r->y + r->h > set[i].y)
-            return true;
+/**
+ * @brief Получает функцию коллизии для указанного типа тайла.
+ * 
+ * @param type тип тайла.
+ * @return collision_t функция коллизии или NULL, если тип некорректен.
+ */
+collision_t get_tile_collision_func(int type)
+{
+    if (!tile_collisions || type < 0 || type >= num_object_types)
+        return NULL;
+    return tile_collisions[type];
+}
+
+/**
+ * @brief Устанавливает функцию коллизии для двух типов объектов.
+ * 
+ * @param obj_type1 первый тип объекта.
+ * @param obj_type2 второй тип объекта.
+ * @param react_func функция на коллизию.
+ */
+void set_collision(int obj_type1, int obj_type2, collision_func_t react_func)
+{
+    if (!obj_collisions || obj_type1 < 0 || obj_type1 >= num_object_types || obj_type2 < 0 || obj_type2 >= num_object_types)
+        return;
+    size_t id1 = (size_t)obj_type1 * num_object_types + obj_type2;
+    obj_collisions[id1] = react_func;
+    if (obj_type1 != obj_type2) {
+        size_t id2 = (size_t)obj_type2 * num_object_types + obj_type1;
+        obj_collisions[id2] = react_func;
     }
-
-    return false;
 }
+
 /**
- * @brief Проверяет правильность фигуры и всех её прямоугольников
- *
- * @param f Указатель на проверяемую фигуру
- * @return true, если фигура корректная, иначе false
+ * @brief Получает функцию коллизии для двух типов объектов.
+ * 
+ * @param obj_type1 первый тип объекта.
+ * @param obj_type2 второй тип объекта.
+ * @return collision_func_t функция коллизии или NULL, если типы некорректны.
  */
-bool figure_valid(const figure_t *f)
+collision_func_t get_collision(int obj_type1, int obj_type2)
 {
-    if (f == NULL || f->count < 0)
-        return false;
-
-    if (f->count > 0 && f->parts == NULL)
-        return false;
-
-    for (int i = 0; i < f->count; i++)
-    {
-        if (!rect_valid(&f->parts[i]))
-            return false;
-    }
-
-    return true;
+    if (!obj_collisions || obj_type1 < 0 || obj_type1 >= num_object_types ||  obj_type2 < 0 || obj_type2 >= num_object_types)
+        return NULL;
+    size_t id = (size_t)obj_type1 * num_object_types + obj_type2;
+    return obj_collisions[id];
 }
+
 /**
- * @brief Проверяет, пересекаются ли две фигуры
- *
- * @param a Указатель на первую фигуру
- * @param b Указатель на вторую фигуру
- * @return true, если фигуры пересекаются, иначе false
+ * @brief Освобождает память, выделенную для массивов функций коллизий.
  */
-bool figures_intersect(const figure_t *a, const figure_t *b)
+void clear_collisions()
 {
-    if (!figure_valid(a) || !figure_valid(b))
-        return false;
-
-    for (int i = 0; i < a->count; i++)
-    {
-        if (rect_intorset(&a->parts[i], b->parts, b->count))
-            return true;
+    if (obj_collisions) {
+        free(obj_collisions);
+        obj_collisions = NULL;
     }
-
-    return false;
+    if (tile_collisions) {
+        free(tile_collisions);
+        tile_collisions = NULL;
+    }
+    num_object_types = 0;
 }
