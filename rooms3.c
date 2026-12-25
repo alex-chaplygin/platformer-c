@@ -88,7 +88,7 @@ map_t *room_3_2(int *map)
 	map_fill_chessorder(map, 11, 16, 2, 3, tiles_fire, 2);
 	map_fill_chessorder(map, 5, 23, 2, 1, tiles_fire, 2);
 
-	build_door(map, 27, 15, 4);
+	build_column(map, 27, 15, 4);
 
 	map_fill_tiles(map, 18, 15, 1, 1, TILE_COL_RIGHT);
 map_t *m = create_map(map); return m; }

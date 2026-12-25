@@ -24,11 +24,11 @@ map_t *room_1_1(int *map)
     map_fill_tiles(map, 19, SCREEN_ROWS - 7, 1, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 21, SCREEN_ROWS - 7, 1, 1, TILE_HALF_WALL);
     build_rope(map, 20, SCREEN_ROWS - 7, 7);
-    build_platform(map, 3, SCREEN_ROWS - 5, 9);
-    build_track(map, 29, SCREEN_ROWS - 5, 8);
-    build_door(map, 1, 0, SCREEN_ROWS - 2);
-    build_door(map, SCREEN_COLS - 2, 0, SCREEN_ROWS - 2);
+    build_column(map, 1, 0, SCREEN_ROWS - 2);
+    build_column(map, SCREEN_COLS - 2, 0, SCREEN_ROWS - 2);
     map_t *m = create_map(map);
+    create_platform(m, 3, SCREEN_ROWS - 5, 9);
+    create_track(m, 29, SCREEN_ROWS - 5, 8, -1);
     return m;
 }
 
@@ -71,8 +71,6 @@ map_t * room_2_2(int *map)
     map_fill_tiles(map, 29, 4, 7, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 37, 4, 3, 1, TILE_HALF_WALL);
     map_fill_tiles(map, 20, 0, 1, 6, TILE_ROPE);
-    build_door(map, 4, 5, 4);
-    build_door(map, 36, 5, 4);
 
     map_fill_tiles(map, 0, 9, 16, 1, TILE_WALL);
     map_fill_tiles(map, 0, 10, 15, 4, TILE_WALL);
@@ -114,6 +112,8 @@ map_t * room_2_2(int *map)
     build_track(map, 16, 17, 8);
     map_t *m = create_map(map);
     create_slow_skull(m, 20, 10, 1);
+    create_cyan_door(m, 4, 5);
+    create_cyan_door(m, 36, 5);
     return m;
 }
 

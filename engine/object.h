@@ -5,6 +5,7 @@ typedef struct object_t object_t;
 
 #include "states.h"
 
+struct map;
  /**
   * @brief Структура физического объекта (узел двусвязного списка).
   */
@@ -18,6 +19,7 @@ struct object_t {
     sprite_t* sprite; // Спрайт с анимацией текущего состояния
     struct object_t* next; // Указатель на следующий объект
     struct object_t* prev; // Указатель на предыдущий объект
+    struct map *map; // Карта к которой приндлежит объект (только локальный)
 };
 
 

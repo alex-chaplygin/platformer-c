@@ -48,8 +48,8 @@ map_t *room_10_9(int *map)
 	build_stairs(map, 10, 14, 5);
 	build_rope(map, 15, 14, 5);
 
-	build_door(map, 35, 5, 4);
-	build_door(map, 35, 10, 4);
+	build_column(map, 35, 5, 4);
+	build_column(map, 35, 10, 4);
 map_t *m = create_map(map); return m; }
 
 /**

@@ -2,7 +2,7 @@
 #define MAP_H
 
 /// Структура карты
-typedef struct {
+typedef struct map {
     /// ширина карты в тайлах
     int width;
     /// высота карты в тайлах

@@ -1,6 +1,5 @@
 #include "engine/engine.h"
 #include "generator.h"
-#include "rooms.h"
 
 /**
  * @brief Заполняет участок строки повтором из четырёх тайлов пламени.
@@ -115,8 +114,8 @@ map_t *room_5_1(int *map)
     map_fill_tiles(map, 19, 15, 1, 1, TILE_COL_LEFT);
     map_fill_tiles(map, 35, 10, 1, 1, TILE_COL_RIGHT);
     map_fill_tiles(map, 36, 11, 1, 1, TILE_COL_RIGHT);
-    map_fill_tiles(map, 27, 21, 2, 1, TILE_BRIDGE);
-    map_fill_tiles(map, 30, 21, 2, 1, TILE_BRIDGE);
+    map_fill_tiles(map, 27, 21, 2, 1, TILE_PLATFORM);
+    map_fill_tiles(map, 30, 21, 2, 1, TILE_PLATFORM);
     build_short_track(map, 28, 9);
     build_track(map, 21, 20, 3);
 
@@ -222,15 +221,15 @@ map_t *room_5_6(int *map)
     for (int y = 9; y <= 19; y += 5) {
         build_track(map, 3, y, 7);
         build_short_track(map, 12, y);
-        map_fill_tiles(map, 19, y, 2, 1, TILE_BRIDGE);
+        map_fill_tiles(map, 19, y, 2, 1, TILE_PLATFORM);
         build_track(map, 21, y, 7);
         build_short_track(map, 30, y);
     }
     for (int y = 9; y <= 14; y += 5) {
         map_fill_tiles(map, 2, y, 1, 1, TILE_HALF_WALL);
         map_fill_tiles(map, 37, y, 1, 1, TILE_HALF_WALL);
-        map_fill_tiles(map, 10, y + 2, 2, 2, TILE_BRIDGE);
-        map_fill_tiles(map, 28, y + 2, 2, 2, TILE_BRIDGE);
+        map_fill_tiles(map, 10, y + 2, 2, 2, TILE_PLATFORM);
+        map_fill_tiles(map, 28, y + 2, 2, 2, TILE_PLATFORM);
     }
 
     fill_flames(map, 3, 20, 34, 0);

@@ -166,6 +166,9 @@ void key_released(char key)
     set_velocity(skull_obj, vec3_create(0, 0, 0));
 }
 
+/** 
+ * Загрузка всех комнат в мир
+ */
 void init_all_rooms()
 {
     int tiles[SCREEN_ROWS * SCREEN_COLS];
@@ -175,10 +178,8 @@ void init_all_rooms()
     for (int floor = 0; floor < MAX_FLOOR; floor++)
 	for (int room = 0; room < MAX_ROOM; room++) {
 	    f = all_rooms[floor][room];
-	    if (f) {
-		//		f(tiles);
+	    if (f)
 		set_map(f(tiles), floor, room);
-	    }
 	}
 }
 
@@ -188,16 +189,16 @@ int main(int argc, char *argv[])
 {
     create_window(1280, 800);
     set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
-    room_1_1(screen);
-    set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
 
     if (!player_register_states())
 	printf("No player images\n");
+    init_plats();
     init_spider();
     init_snake();
     init_items();
     init_lives();
     init_skulls();
+    init_all_rooms();
     printf("lives: %d\n", lives_count());
     // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
     skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
@@ -210,7 +211,6 @@ int main(int argc, char *argv[])
     ADD_OBJECT(TORCH_ID, ITEM_TORCH, 500, 200);
     ADD_OBJECT(AMULET_ID, ITEM_AMULET, 600, 200);
 
-    init_all_rooms();
     add_object(skull_obj);
     object_t *spider = create_object(SPIDER_ID, vec3_create(840, 140, 1), SPIDER_HORIZ);
     set_velocity(spider, vec3_create(0, SKULL_SPEED, 0));

@@ -2,7 +2,7 @@
 void init_plats();
 
 // создать конвейер на карте tx, ty - координаты в тайлах левого тайла
-void create_track(map_t *m, int tx, int ty, int length);
+void create_track(map_t *m, int tx, int ty, int length, int dir);
 
 // создать исчезающую платформу tx, ty - координаты в тайлах левого тайла
 void create_platform(map_t *m, int tx, int ty, int length);
