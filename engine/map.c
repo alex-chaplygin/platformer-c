@@ -73,6 +73,57 @@ void map_remove_object(map_t *map, object_t *obj)
 }
 
 /**
+ * @brief Временная заглушка, чтобы игра собиралась, пока в модуле collision нет get_tile_collision_func.
+ */
+__attribute__((weak)) collision_f get_tile_collision_func(int type)
+{
+    (void)type;
+    return NULL;
+}
+
+/**
+ * @brief Проверяет пересечение объекта с непустыми тайлами карты и для каждого
+ * такого тайла вызывает пользовательскую функцию, заданную для типа объекта.
+ * Форма берется из текущего состояния объекта и текущего кадра анимации.
+ * @param obj Объект (локальный или глобальный).
+ * @param map Карта.
+ * @param mx Координата x левого края карты в системе координат объекта.
+ * @param my Координата y верхнего края карты в системе координат объекта.
+ */
+void check_tile_collision(object_t *obj, map_t *map, int mx, int my)
+{
+    if (obj == NULL || map == NULL || obj->current_state == -1)
+        return;
+    if (obj->state == NULL || obj->state->forms == NULL)
+        return;
+    collision_f func = get_tile_collision_func(obj->type);
+    if (func == NULL)
+        return;
+
+    animation_t *anim = obj->state->animation;
+    form_t *form = &obj->state->forms[anim ? anim->current_frame : 0];
+
+    // положение объекта в локальных координатах карты
+    int x = obj->pos.x - mx;
+    int y = obj->pos.y - my;
+
+    for (int ty = 0; ty < map->height; ty++) {
+        for (int tx = 0; tx < map->width; tx++) {
+            int tile = map->tiles[ty * map->width + tx];
+            if (tile == 0)
+                continue;
+            if (!form_intersects_rect(form, x, y, tx * tile_width, ty * tile_height,
+                                      tile_width, tile_height))
+                continue;
+            func(obj, map, tx, ty, tile);
+            // функция могла удалить объект
+            if (obj->current_state == -1)
+                return;
+        }
+    }
+}
+
+/**
  * @brief Обновляет объекты карты за один кадр и после обхода удаляет помеченные объекты.
  * @param map Карта.
  */
@@ -83,6 +134,7 @@ void map_update(map_t *map)
     object_t *obj = map->objects->head;
     while (obj != NULL) {
         object_update(obj);
+        check_tile_collision(obj, map, 0, 0);
         obj = obj->next;
     }
     list_remove_objects(map->objects);

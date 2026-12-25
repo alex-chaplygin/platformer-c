@@ -21,6 +21,7 @@ void set_onchange_map(void (*func)(map_t *, map_t *));
 void set_player_object(object_t *obj);
 void add_object(object_t *obj);
 void remove_object(object_t *obj);
+void world_update();
 void engine_run();
 
 extern int map_width;

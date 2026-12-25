@@ -162,6 +162,9 @@ void remove_object(object_t *obj)
  */
 void check_change_map()
 {
+    if (player == NULL)
+        return;
+
     image_t *im = player->state->animation->frames[0];
     int x = player->pos.x - origin_x;
     int y = player->pos.y - origin_y;
@@ -180,12 +183,28 @@ void check_change_map()
 }
 
 /**
+ * Проверить пересечение глобального объекта с тайлами всех карт мира:
+ * объект может находиться сразу на нескольких картах
+ *
+ * @param obj объект в мировых координатах
+ */
+void check_world_tile_collision(object_t *obj)
+{
+    for (int row = 0; row < world_rows; row++)
+        for (int col = 0; col < world_cols; col++)
+            check_tile_collision(obj, maps[row * world_cols + col],
+                                 col * map_width * tile_width,
+                                 row * map_height * tile_height);
+}
+
+/**
  * Обновить мир за один кадр: глобальные объекты, затем объекты текущей карты.
  */
 void world_update()
 {
     for (object_t *o = objects->head; o != NULL; o = o->next) {
         object_update(o);
+        check_world_tile_collision(o);
         move_sprite(o->sprite, o->pos.x - origin_x, o->pos.y - origin_y);
     }
     list_remove_objects(objects);
