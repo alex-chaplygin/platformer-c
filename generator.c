@@ -1,3 +1,4 @@
+#include "engine/engine.h"
 #include "generator.h"
 
 /** 
@@ -95,17 +96,17 @@ void build_track(int *map, int x, int y, int length)
 	map_set_tile(map, y, x + length - 1, TILE_TRACK_END);
 }
 /**
- * @brief Создает дверь на карте
+ * @brief Создает колонну
  * @param map Указатель на карту
  * @param x Координата X двери
  * @param y Координата Y двери
  * @param length Длина двери
  */
-void build_door(int *map, int x, int y, int length) 
+void build_column(int *map, int x, int y, int length) 
 {
     if (length <= 0)
         return;
-    map_fill_tiles(map, x, y, 1, length, TILE_BLUE_DOOR);
+    map_fill_tiles(map, x, y, 1, length, TILE_DOOR);
 }
 
 /**

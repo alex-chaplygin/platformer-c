@@ -14,11 +14,11 @@
 #include <QPlainTextEdit>
 
 namespace {
-    // Имя файла разметки интерфейса по умолчанию
+    // РРјСЏ С„Р°Р№Р»Р° СЂР°Р·РјРµС‚РєРё РёРЅС‚РµСЂС„РµР№СЃР° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
     const char* const kUiFileName = "mainwindow.ui";
 
     /**
-     * @brief Ищет mainwindow.ui в текущей рабочей папке, папке приложения и на уровень выше.
+     * @brief РС‰РµС‚ mainwindow.ui РІ С‚РµРєСѓС‰РµР№ СЂР°Р±РѕС‡РµР№ РїР°РїРєРµ, РїР°РїРєРµ РїСЂРёР»РѕР¶РµРЅРёСЏ Рё РЅР° СѓСЂРѕРІРµРЅСЊ РІС‹С€Рµ.
      */
     QString findUiFile()
     {
@@ -27,13 +27,13 @@ namespace {
         for (const QString& dir : dirs) {
             const QString path = QDir(dir).filePath(kUiFileName);
             if (QFile::exists(path)) {
-                return path; // Возвращаем первый найденный путь
+                return path; // Р’РѕР·РІСЂР°С‰Р°РµРј РїРµСЂРІС‹Р№ РЅР°Р№РґРµРЅРЅС‹Р№ РїСѓС‚СЊ
             }
         }
-        return QString(); // Файл не найден
+        return QString(); // Р¤Р°Р№Р» РЅРµ РЅР°Р№РґРµРЅ
     }
 
-    // Список обязательных objectName, которые ожидаются в загруженном .ui файле
+    // РЎРїРёСЃРѕРє РѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… objectName, РєРѕС‚РѕСЂС‹Рµ РѕР¶РёРґР°СЋС‚СЃСЏ РІ Р·Р°РіСЂСѓР¶РµРЅРЅРѕРј .ui С„Р°Р№Р»Рµ
     const char* const kRequiredObjects[] = {
         "btnSpriteAdd",
         "btnGenerate",
@@ -44,13 +44,13 @@ namespace {
 }
 
 /**
- * @brief Конструктор MainWindow.
- * Находит и динамически загружает mainwindow.ui через QUiLoader, проверяет элементы
- * и связывает холст, кнопку загрузки спрайта, список координат и генератор кода.
+ * @brief РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ MainWindow.
+ * РќР°С…РѕРґРёС‚ Рё РґРёРЅР°РјРёС‡РµСЃРєРё Р·Р°РіСЂСѓР¶Р°РµС‚ mainwindow.ui С‡РµСЂРµР· QUiLoader, РїСЂРѕРІРµСЂСЏРµС‚ СЌР»РµРјРµРЅС‚С‹
+ * Рё СЃРІСЏР·С‹РІР°РµС‚ С…РѕР»СЃС‚, РєРЅРѕРїРєСѓ Р·Р°РіСЂСѓР·РєРё СЃРїСЂР°Р№С‚Р°, СЃРїРёСЃРѕРє РєРѕРѕСЂРґРёРЅР°С‚ Рё РіРµРЅРµСЂР°С‚РѕСЂ РєРѕРґР°.
  */
 MainWindow::MainWindow()
 {
-    // Поиск файла интерфейса на диске
+    // РџРѕРёСЃРє С„Р°Р№Р»Р° РёРЅС‚РµСЂС„РµР№СЃР° РЅР° РґРёСЃРєРµ
     QString path = findUiFile();
     if (path.isEmpty()) {
         QMessageBox::critical(nullptr, "Editor Error",
@@ -58,7 +58,7 @@ MainWindow::MainWindow()
         return;
     }
 
-    // Открытие файла разметки для чтения
+    // РћС‚РєСЂС‹С‚РёРµ С„Р°Р№Р»Р° СЂР°Р·РјРµС‚РєРё РґР»СЏ С‡С‚РµРЅРёСЏ
     QFile file(path);
     if (!file.open(QFile::ReadOnly)) {
         QMessageBox::critical(nullptr, "Editor Error",
@@ -66,38 +66,38 @@ MainWindow::MainWindow()
         return;
     }
 
-    // Динамическая загрузка интерфейса на этапе выполнения (runtime)
+    // Р”РёРЅР°РјРёС‡РµСЃРєР°СЏ Р·Р°РіСЂСѓР·РєР° РёРЅС‚РµСЂС„РµР№СЃР° РЅР° СЌС‚Р°РїРµ РІС‹РїРѕР»РЅРµРЅРёСЏ (runtime)
     QUiLoader loader;
     m_ui = loader.load(&file, nullptr);
     file.close();
 
-    // Проверка успешного создания дерева виджетов
+    // РџСЂРѕРІРµСЂРєР° СѓСЃРїРµС€РЅРѕРіРѕ СЃРѕР·РґР°РЅРёСЏ РґРµСЂРµРІР° РІРёРґР¶РµС‚РѕРІ
     if (!m_ui) {
         QMessageBox::critical(nullptr, "Editor Error",
             QString("Failed to load UI from file:\n%1").arg(loader.errorString()));
         return;
     }
 
-    // Проверяем наличие всех обязательных виджетов по их objectName
+    // РџСЂРѕРІРµСЂСЏРµРј РЅР°Р»РёС‡РёРµ РІСЃРµС… РѕР±СЏР·Р°С‚РµР»СЊРЅС‹С… РІРёРґР¶РµС‚РѕРІ РїРѕ РёС… objectName
     checkWidgets();
 
-    // Получаем указатели на нужные элементы интерфейса
+    // РџРѕР»СѓС‡Р°РµРј СѓРєР°Р·Р°С‚РµР»Рё РЅР° РЅСѓР¶РЅС‹Рµ СЌР»РµРјРµРЅС‚С‹ РёРЅС‚РµСЂС„РµР№СЃР°
     QWidget* viewPlaceholder = m_ui->findChild<QWidget*>("graphicsView");
     m_listRects = m_ui->findChild<QListWidget*>("listRects");
     m_txtGeneratedCode = m_ui->findChild<QPlainTextEdit*>("txtGeneratedCode");
     QPushButton* btnSpriteAdd = m_ui->findChild<QPushButton*>("btnSpriteAdd");
     QPushButton* btnGenerate = m_ui->findChild<QPushButton*>("btnGenerate");
 
-    // Встраиваем SpriteCanvas внутрь контейнера graphicsView и подключаем сигнал создания прямоугольника
+    // Р’СЃС‚СЂР°РёРІР°РµРј SpriteCanvas РІРЅСѓС‚СЂСЊ РєРѕРЅС‚РµР№РЅРµСЂР° graphicsView Рё РїРѕРґРєР»СЋС‡Р°РµРј СЃРёРіРЅР°Р» СЃРѕР·РґР°РЅРёСЏ РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР°
     if (viewPlaceholder) {
         QVBoxLayout* layout = new QVBoxLayout(viewPlaceholder);
-        layout->setContentsMargins(0, 0, 0, 0); // Без лишних отступов по краям
+        layout->setContentsMargins(0, 0, 0, 0); // Р‘РµР· Р»РёС€РЅРёС… РѕС‚СЃС‚СѓРїРѕРІ РїРѕ РєСЂР°СЏРј
         m_canvas = new SpriteCanvas(viewPlaceholder);
         layout->addWidget(m_canvas);
 
-        // При получении сигнала rectCreated сохраняем прямоугольник и добавляем строку в listRects
+        // РџСЂРё РїРѕР»СѓС‡РµРЅРёРё СЃРёРіРЅР°Р»Р° rectCreated СЃРѕС…СЂР°РЅСЏРµРј РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРє Рё РґРѕР±Р°РІР»СЏРµРј СЃС‚СЂРѕРєСѓ РІ listRects
         QObject::connect(m_canvas, &SpriteCanvas::rectCreated, [this](const QRect& rect) {
-            m_rects.append(rect); // Запоминаем координаты для генерации кода
+            m_rects.append(rect); // Р—Р°РїРѕРјРёРЅР°РµРј РєРѕРѕСЂРґРёРЅР°С‚С‹ РґР»СЏ РіРµРЅРµСЂР°С†РёРё РєРѕРґР°
 
             if (m_listRects) {
                 QString text = QString("Rect [X:%1, Y:%2, W:%3, H:%4]")
@@ -108,25 +108,25 @@ MainWindow::MainWindow()
             });
     }
 
-    // Загрузка спрайта по нажатию кнопки «Загрузить спрайт»
+    // Р—Р°РіСЂСѓР·РєР° СЃРїСЂР°Р№С‚Р° РїРѕ РЅР°Р¶Р°С‚РёСЋ РєРЅРѕРїРєРё В«Р—Р°РіСЂСѓР·РёС‚СЊ СЃРїСЂР°Р№С‚В»
     if (btnSpriteAdd && m_canvas) {
         QObject::connect(btnSpriteAdd, &QPushButton::clicked, [this]() {
             QString fileName = QFileDialog::getOpenFileName(m_ui, "Select Sprite", "", "Images (*.png *.jpg *.bmp)");
             if (!fileName.isEmpty()) {
                 QPixmap pix(fileName);
-                m_canvas->setSprite(pix); // Загружаем картинку на холст и очищаем старые элементы сцены
-                m_rects.clear();          // Сбрасываем прямоугольники предыдущего спрайта
+                m_canvas->setSprite(pix); // Р—Р°РіСЂСѓР¶Р°РµРј РєР°СЂС‚РёРЅРєСѓ РЅР° С…РѕР»СЃС‚ Рё РѕС‡РёС‰Р°РµРј СЃС‚Р°СЂС‹Рµ СЌР»РµРјРµРЅС‚С‹ СЃС†РµРЅС‹
+                m_rects.clear();          // РЎР±СЂР°СЃС‹РІР°РµРј РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєРё РїСЂРµРґС‹РґСѓС‰РµРіРѕ СЃРїСЂР°Р№С‚Р°
                 if (m_listRects) {
-                    m_listRects->clear(); // Очищаем старый список координат
+                    m_listRects->clear(); // РћС‡РёС‰Р°РµРј СЃС‚Р°СЂС‹Р№ СЃРїРёСЃРѕРє РєРѕРѕСЂРґРёРЅР°С‚
                 }
                 if (m_txtGeneratedCode) {
-                    m_txtGeneratedCode->clear(); // Очищаем старый сгенерированный код
+                    m_txtGeneratedCode->clear(); // РћС‡РёС‰Р°РµРј СЃС‚Р°СЂС‹Р№ СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅРЅС‹Р№ РєРѕРґ
                 }
             }
             });
     }
 
-    // Генерация кода вызова create_form по нажатию кнопки «Сгенерировать»
+    // Р“РµРЅРµСЂР°С†РёСЏ РєРѕРґР° РІС‹Р·РѕРІР° create_form РїРѕ РЅР°Р¶Р°С‚РёСЋ РєРЅРѕРїРєРё В«РЎРіРµРЅРµСЂРёСЂРѕРІР°С‚СЊВ»
     if (btnGenerate) {
         QObject::connect(btnGenerate, &QPushButton::clicked, [this]() {
             if (m_txtGeneratedCode) {
@@ -137,8 +137,8 @@ MainWindow::MainWindow()
 }
 
 /**
- * @brief Деструктор MainWindow.
- * Удаляет корневой виджет m_ui; дочерние объекты и layout освобождаются автоматически по дереву Qt.
+ * @brief Р”РµСЃС‚СЂСѓРєС‚РѕСЂ MainWindow.
+ * РЈРґР°Р»СЏРµС‚ РєРѕСЂРЅРµРІРѕР№ РІРёРґР¶РµС‚ m_ui; РґРѕС‡РµСЂРЅРёРµ РѕР±СЉРµРєС‚С‹ Рё layout РѕСЃРІРѕР±РѕР¶РґР°СЋС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРѕ РґРµСЂРµРІСѓ Qt.
  */
 MainWindow::~MainWindow()
 {
@@ -146,7 +146,7 @@ MainWindow::~MainWindow()
 }
 
 /**
- * @brief Отображает главное окно приложения.
+ * @brief РћС‚РѕР±СЂР°Р¶Р°РµС‚ РіР»Р°РІРЅРѕРµ РѕРєРЅРѕ РїСЂРёР»РѕР¶РµРЅРёСЏ.
  */
 void MainWindow::show()
 {
@@ -156,7 +156,7 @@ void MainWindow::show()
 }
 
 /**
- * @brief Проверяет наличие всех виджетов из kRequiredObjects в загруженном интерфейсе.
+ * @brief РџСЂРѕРІРµСЂСЏРµС‚ РЅР°Р»РёС‡РёРµ РІСЃРµС… РІРёРґР¶РµС‚РѕРІ РёР· kRequiredObjects РІ Р·Р°РіСЂСѓР¶РµРЅРЅРѕРј РёРЅС‚РµСЂС„РµР№СЃРµ.
  */
 void MainWindow::checkWidgets() const
 {
@@ -168,11 +168,11 @@ void MainWindow::checkWidgets() const
 }
 
 /**
- * @brief Формирует фрагмент кода вызова create_form по всем прямоугольникам спрайта.
+ * @brief Р¤РѕСЂРјРёСЂСѓРµС‚ С„СЂР°РіРјРµРЅС‚ РєРѕРґР° РІС‹Р·РѕРІР° create_form РїРѕ РІСЃРµРј РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєР°Рј СЃРїСЂР°Р№С‚Р°.
  */
 QString MainWindow::generateFormCode() const
 {
-    // Отступ выравнивает строки следующих прямоугольников под началом первой четвёрки чисел
+    // РћС‚СЃС‚СѓРї РІС‹СЂР°РІРЅРёРІР°РµС‚ СЃС‚СЂРѕРєРё СЃР»РµРґСѓСЋС‰РёС… РїСЂСЏРјРѕСѓРіРѕР»СЊРЅРёРєРѕРІ РїРѕРґ РЅР°С‡Р°Р»РѕРј РїРµСЂРІРѕР№ С‡РµС‚РІС‘СЂРєРё С‡РёСЃРµР»
     const QString indent = QString(27, QChar(' '));
     QStringList rows;
 

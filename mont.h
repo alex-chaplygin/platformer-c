@@ -4,9 +4,7 @@ enum {
     SKULL_ID,		/// Череп
     SPIDER_ID,		/// Паук
     SNAKE_ID,		/// Змея
-    LASER_DOORS_ID,	/// Лазерные двери
     JEWEL_ID,		/// Драгоценность
-    CONV_ID,		/// Конвеер
     RED_DOOR_ID,       	/// Красная дверь
     BLUE_DOOR_ID,       /// Синия дверь
     CYAN_DOOR_ID,       /// Голубая дверь
@@ -16,6 +14,9 @@ enum {
     SWORD_ID,		/// Меч
     TORCH_ID,		/// Факел
     AMULET_ID,		/// Амулет
+    TRACK_ID,           /// Конвеер
+    PLATFORM_ID,        /// Исчезающая платформа
+    LASER_GATE_ID,      /// Лазерные ворота
     NUM_OBJECTS
 };
 
@@ -50,6 +51,20 @@ enum {
     ITEM_TORCH,			/**< Факел */
     ITEM_SWORD,			/**< Меч */
     ITEM_AMULET,		/**< Амулет */
+    /// Препятствия
+    TRACK,           /// Конвеер
+    PLATFORM,        /// Исчезающая платформа
+    LASER_GATE,      /// Лазерные ворота
+    RED_DOOR,        /// Красная дверь
+    BLUE_DOOR,       /// Синия дверь
+    CYAN_DOOR,       /// Голубая дверь
+    OPEN_DOOR,       /// Открытая дверь
 };
 
 #define SKULL_SPEED 2 // Скорость черепа в состояниях
+
+#define TILE_SIZE 32		/**< размер тайла */
+#define MAX_FLOOR 10		/**< число этажей */
+#define MAX_ROOM 20		/**< максимально число комнат в этаже*/
+#define LASER_GATE_HEIGHT 4	/**< Высота лазерных ворот в тайлах */
+#define DOOR_HEIGHT 4	/**< Высота двери в тайлах */

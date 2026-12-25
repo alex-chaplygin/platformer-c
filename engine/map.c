@@ -55,6 +55,7 @@ void map_add_object(map_t *map, object_t *obj)
     if (map == NULL || obj == NULL)
         return;
     list_add_object(map->objects, obj);
+    obj->map = map;
 }
 
 /**
@@ -68,6 +69,7 @@ void map_remove_object(map_t *map, object_t *obj)
         return;
 
     list_remove_object(map->objects, obj);
+    obj->map = NULL;
 }
 
 /**

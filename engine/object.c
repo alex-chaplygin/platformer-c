@@ -36,6 +36,7 @@ object_t* create_object(int type, vec3_t pos, int state_id)
 
     new_obj->next = NULL;
     new_obj->prev = NULL;
+    new_obj->map = NULL;
     return new_obj;
 }
 
