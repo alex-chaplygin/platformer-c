@@ -1,5 +1,89 @@
 #include "engine/engine.h"
 #include "generator.h"
+#include "rooms.h"
+
+/**
+ * @brief Создает первую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_1(int *map)
+{
+    map_free(room_4_3(map));
+    map_fill_tiles(map, 0, 5, 1, 4, TILE_WALL);
+    return create_map(map);
+}
+
+/**
+ * @brief Создает вторую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_2(int *map)
+{
+    return room_4_3(map);
+}
+
+/**
+ * @brief Создает третью комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_3(int *map)
+{
+    map_free(room_5_1(map));
+    map_fill_tiles(map, 27, 21, 2, 1, TILE_EMPTY);
+    map_fill_tiles(map, 30, 21, 2, 1, TILE_EMPTY);
+    map_fill_tiles(map, 19, 22, 2, 3, TILE_WALL);
+    build_stairs(map, 19, 0, 9);
+    return create_map(map);
+}
+
+/**
+ * @brief Создает четвертую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_4(int *map)
+{
+    return room_4_2(map);
+}
+
+/**
+ * @brief Создает пятую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_5(int *map)
+{
+    return room_5_4(map);
+}
+
+/**
+ * @brief Создает шестую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_6(int *map)
+{
+    return room_4_2(map);
+}
+
+/**
+ * @brief Создает седьмую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_7(int *map)
+{
+    return room_4_3(map);
+}
+
+/**
+ * @brief Создает восьмую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_8(int *map)
+{
+    map_free(room_5_4(map));
+    build_stairs(map, 19, 0, 9);
+    build_door(map, 14, 5, 4);
+    build_door(map, 25, 5, 4);
+    return create_map(map);
+}
 
 /**
  * @brief Создает девятую комнату десятого уровня игры
@@ -8,7 +92,9 @@
  */
 map_t *room_10_9(int *map)
 {
-	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
+	int fire[] = { TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3, TILE_FIRE_4 };
+	int lava[] = { TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2, TILE_LAVA_BRICK_1,
+	               TILE_LAVA, TILE_LAVA_BRICK_3 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -39,10 +125,10 @@ map_t *room_10_9(int *map)
 	map_fill_tiles(map, 0, 22, 6, 1, TILE_WALL);
 	map_fill_tiles(map, 0, 23, 5, 1, TILE_WALL);
 	map_fill_tiles(map, 0, 24, SCREEN_COLS, 1, TILE_WALL);
-	map_fill_chessorder(map, 9, 20, 31, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 7, 21, 33, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 6, 22, 34, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 5, 23, 35, 1, tiles_fire, 2);
+	map_fill_chessorder(map, 9, 20, 31, 1, fire, 4);
+	map_fill_chessorder(map, 7, 21, 33, 1, lava, 5);
+	map_fill_chessorder(map, 6, 22, 34, 1, lava, 5);
+	map_fill_chessorder(map, 5, 23, 35, 1, lava, 5);
 
 	build_stairs(map, 28, 9, 5);
 	build_stairs(map, 10, 14, 5);
@@ -59,7 +145,9 @@ map_t *m = create_map(map); return m; }
  */
 map_t *room_10_10(int *map)
 {
-	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
+	int fire[] = { TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3, TILE_FIRE_4 };
+	int lava[] = { TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2, TILE_LAVA_BRICK_1,
+	               TILE_LAVA, TILE_LAVA_BRICK_3 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_EMPTY);
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, 4, TILE_WALL);
@@ -84,18 +172,75 @@ map_t *room_10_10(int *map)
 	map_fill_tiles(map, 0, 19, 9, 1, TILE_WALL);
 	map_fill_tiles(map, 31, 19, 9, 1, TILE_WALL);
 
-	map_fill_chessorder(map, 0, 20, 9, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 0, 21, 10, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 0, 22, 11, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 0, 23, 12, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 0, 24, 13, 1, tiles_fire, 2);
+	map_fill_chessorder(map, 0, 20, 9, 1, fire, 4);
+	map_fill_chessorder(map, 0, 21, 10, 1, lava, 5);
+	map_fill_chessorder(map, 0, 22, 11, 1, lava, 5);
+	map_fill_chessorder(map, 0, 23, 12, 1, lava, 5);
+	map_fill_chessorder(map, 0, 24, 13, 1, lava, 5);
 
-	map_fill_chessorder(map, 31, 20, 9, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 30, 21, 10, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 29, 22, 11, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 28, 23, 12, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 27, 24, 13, 1, tiles_fire, 2);
+	map_fill_chessorder(map, 31, 20, 9, 1, fire, 4);
+	map_fill_chessorder(map, 30, 21, 10, 1, lava, 5);
+	map_fill_chessorder(map, 29, 22, 11, 1, lava, 5);
+	map_fill_chessorder(map, 28, 23, 12, 1, lava, 5);
+	map_fill_chessorder(map, 27, 24, 13, 1, lava, 5);
 map_t *m = create_map(map); return m; }
+
+/**
+ * @brief Создает одиннадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_11(int *map)
+{
+    return room_10_9(map);
+}
+
+/**
+ * @brief Создает двенадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_12(int *map)
+{
+    return room_5_4(map);
+}
+
+/**
+ * @brief Создает тринадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_13(int *map)
+{
+    return room_5_4(map);
+}
+
+/**
+ * @brief Создает четырнадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_14(int *map)
+{
+    return room_10_7(map);
+}
+
+/**
+ * @brief Создает пятнадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_15(int *map)
+{
+    map_free(room_4_2(map));
+    build_door(map, 14, 5, 4);
+    build_door(map, 25, 5, 4);
+    return create_map(map);
+}
+
+/**
+ * @brief Создает шестнадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_16(int *map)
+{
+    return room_5_4(map);
+}
 
 /**
  * @brief Создает семнадцатую комнату десятого уровня игры
@@ -104,7 +249,9 @@ map_t *m = create_map(map); return m; }
  */
 map_t *room_10_17(int *map)
 {
-	int tiles_fire[] = { TILE_FIRE_1, TILE_FIRE_2 };
+	int fire[] = { TILE_FIRE_1, TILE_FIRE_2, TILE_FIRE_3, TILE_FIRE_4 };
+	int lava[] = { TILE_LAVA_BRICK_1, TILE_LAVA_BRICK_2, TILE_LAVA_BRICK_1,
+	               TILE_LAVA, TILE_LAVA_BRICK_3 };
 	int tiles[] = { TILE_WALL, TILE_HALF_WALL };
 	map_fill_tiles(map, 0, 0, SCREEN_COLS, SCREEN_ROWS, TILE_WALL);
 	map_fill_chessorder(map, 0, 4, 24, 1, tiles, 2);
@@ -115,16 +262,37 @@ map_t *room_10_17(int *map)
 	build_platform(map, 8, 9, 16);
 
 	map_fill_tiles(map, 5, 10, 19, 2, TILE_EMPTY);
-	map_fill_chessorder(map, 5, 12, 19, 2, tiles_fire, 2);
-	map_fill_chessorder(map, 5, 14, 13, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 6, 15, 14, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 7, 16, 14, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 8, 17, 4, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 15, 17, 6, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 10, 18, 10, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 13, 19, 1, 2, tiles_fire, 2);
-	map_fill_chessorder(map, 17, 19, 2, 1, tiles_fire, 2);
-	map_fill_chessorder(map, 14, 20, 1, 1, tiles_fire, 2);
+	map_fill_chessorder(map, 5, 12, 19, 1, fire, 4);
+	map_fill_chessorder(map, 5, 13, 19, 1, lava, 5);
+	map_fill_chessorder(map, 5, 14, 13, 1, lava, 5);
+	map_fill_chessorder(map, 6, 15, 14, 1, lava, 5);
+	map_fill_chessorder(map, 7, 16, 14, 1, lava, 5);
+	map_fill_chessorder(map, 8, 17, 4, 1, lava, 5);
+	map_fill_chessorder(map, 15, 17, 6, 1, lava, 5);
+	map_fill_chessorder(map, 10, 18, 10, 1, lava, 5);
+	map_fill_chessorder(map, 13, 19, 1, 2, lava, 5);
+	map_fill_chessorder(map, 17, 19, 2, 1, lava, 5);
+	map_fill_chessorder(map, 14, 20, 1, 1, lava, 5);
 
 	build_stairs(map, 19, 0, 9);
 map_t *m = create_map(map); return m; }
+
+/**
+ * @brief Создает восемнадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_18(int *map)
+{
+    return room_10_17(map);
+}
+
+/**
+ * @brief Создает девятнадцатую комнату десятого уровня игры
+ * @param map Указатель на карту
+ */
+map_t *room_10_19(int *map)
+{
+    map_free(room_4_3(map));
+    map_fill_tiles(map, SCREEN_COLS - 1, 5, 1, 4, TILE_WALL);
+    return create_map(map);
+}

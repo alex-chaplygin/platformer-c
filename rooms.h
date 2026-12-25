@@ -55,6 +55,22 @@ map_t *room_8_15(int *map);
 
 map_t *room_9_10(int *map);
 
+map_t *room_10_1(int *map);
+map_t *room_10_2(int *map);
+map_t *room_10_3(int *map);
+map_t *room_10_4(int *map);
+map_t *room_10_5(int *map);
+map_t *room_10_6(int *map);
+map_t *room_10_7(int *map);
+map_t *room_10_8(int *map);
 map_t *room_10_9(int *map);
 map_t *room_10_10(int *map);
+map_t *room_10_11(int *map);
+map_t *room_10_12(int *map);
+map_t *room_10_13(int *map);
+map_t *room_10_14(int *map);
+map_t *room_10_15(int *map);
+map_t *room_10_16(int *map);
 map_t *room_10_17(int *map);
+map_t *room_10_18(int *map);
+map_t *room_10_19(int *map);
