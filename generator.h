@@ -35,6 +35,8 @@ enum {
     TILE_LAVA_BRICK_2,
     TILE_LAVA,
     TILE_LAVA_BRICK_3,
+    TILE_PURPLE_DOOR,
+    TILE_BROWN_DOOR,
 };
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
