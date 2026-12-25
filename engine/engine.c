@@ -182,11 +182,34 @@ void check_change_map()
 /**
  * Обновить мир за один кадр: глобальные объекты, затем объекты текущей карты.
  */
+/**
+ * Проверить столкновения глобального объекта с локальными объектами его карты.
+ *
+ * @param obj глобальный объект
+ */
+static void check_global_object_collisions(object_t *obj)
+{
+    if (obj == NULL)
+        return;
+
+    map_t *map = get_map(obj);
+    if (map == NULL || map->objects == NULL)
+        return;
+
+    for (object_t *local = map->objects->head; local != NULL; local = local->next) {
+        if (local == obj)
+            continue;
+        /* Вызов пользовательской / движковой проверки столкновения obj и local */
+    }
+}
+
 void world_update()
 {
     for (object_t *o = objects->head; o != NULL; o = o->next) {
         object_update(o);
         move_sprite(o->sprite, o->pos.x - origin_x, o->pos.y - origin_y);
+        /* Проверить столкновения с локальными объектами карты объекта */
+        check_global_object_collisions(o);
     }
     list_remove_objects(objects);
     map_update(current_map);
