@@ -2,9 +2,15 @@
 #include <stdlib.h>
 #include "engine/engine.h"
 #include "mont.h"
+#include "lives.h"
+#include "player.h"
 
 /// Максимальное число кадров в анимации игрока
 #define MAX_FRAMES 16
+/// Позиция, куда игрок попал в начале карты
+vec3_t player_start_pos;
+/// Состояние игрока в этой позиции
+int player_start_state;
 
 /**
  * Функция загрузки кадров и регистрации
@@ -52,4 +58,40 @@ int player_register_states()
         && add_player_state(PLAYER_FIRE,        "hero_fire",        2, 8)
         && add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8)
         && add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8);
+}
+
+/**
+ * Сохранить позицию, куда игрок попал в начале карты.
+ * Состояние зависит от того, как он пришел: по лестнице,
+ * слева направо или справа налево.
+ *
+ * @param old бывшая карта
+ * @param cur новая карта
+ */
+void player_change_map(map_t *old, map_t *cur)
+{
+    int state = player_obj->current_state;
+
+    player_start_pos = player_obj->pos;
+    if (state == PLAYER_LADDER)
+        player_start_state = PLAYER_LADDER;
+    else if (state == PLAYER_WALK_LEFT || state == PLAYER_JUMP_LEFT || state == PLAYER_STAND_LEFT)
+        player_start_state = PLAYER_STAND_LEFT;
+    else
+        player_start_state = PLAYER_STAND_RIGHT;
+}
+
+/**
+ * Перезапустить игрока: минус одна жизнь, игрок возвращается
+ * в сохраненную позицию начала карты. Если жизней не осталось,
+ * то аварийный выход из программы.
+ */
+void player_restart()
+{
+    remove_life();
+    if (lives_count() == 0)
+        exit(1);
+    player_obj->pos = player_start_pos;
+    set_velocity(player_obj, vec3_create(0, 0, 0));
+    object_set_state(player_obj, player_start_state);
 }

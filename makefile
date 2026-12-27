@@ -16,5 +16,9 @@ run: /tmp/platformer
 tags:
 	etags *.c *.h engine/*.c engine/*.h engine/audio/*.c engine/audio/*.h
 
+# модульное тестирование игрока
+test_player: player.o tests/player.o
+	gcc $^ -o /tmp/test_player && /tmp/test_player
+
 clean:
 	rm *.o engine/*.o engine/audio/*.o
