@@ -9,6 +9,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include "font.h"
 #include "image.h"
 #include "animation.h"
 #include "graphics.h"
@@ -24,13 +26,13 @@ sprite_t *first_sprite = NULL;
  * Экраны расположены сеткой 2x2: screens[0] - screen, screens[1] - screen1,
  * screens[2] - screen2, screens[3] - screen3. Размер у всех одинаковый.
  */
-static int *screens[4] = {NULL, NULL, NULL, NULL};
-static int screen_cols = 0;
-static int screen_rows = 0;
-static int scroll_x = 0;
-static int scroll_y = 0;
+int *screens[4] = {NULL, NULL, NULL, NULL};
+int screen_cols = 0;
+int screen_rows = 0;
+int scroll_x = 0;
+int scroll_y = 0;
 
-static int is_power_of_two(int n)
+int is_power_of_two(int n)
 {
     return (n > 0) && ((n & (n - 1)) == 0);
 }
@@ -219,6 +221,62 @@ sprite_t *add_animation(animation_t *a, int x, int y, int z)
 }
 
 /**
+ * @brief Перезаписывает поле text в текстовом спрайте.
+ * @param s Указатель на текстовый спрайт.
+ * @param text Новый текст.
+ */
+void *assign_sprite_text(sprite_t *s, char *text)
+{
+    if (text) {
+        s->text = malloc(strlen(text) + 1);
+        if (s->text)
+            strcpy(s->text, text);
+    } else {
+        s->text = NULL;
+    }
+}
+
+/**
+ * @brief Создает и добавляет текстовый спрайт в список спрайтов,
+ * упорядоченный по координате z.
+ * @param f Указатель на структуру шрифта.
+ * @param text Текст для отображения.
+ * @param x Координата x спрайта.
+ * @param y Координата y спрайта.
+ * @param z Координата z спрайта для определения порядка отрисовки.
+ * @return Указатель на добавленный спрайт.
+ */
+sprite_t *add_text_sprite(font_t *f, char *text, int x, int y, int z)
+{
+    if (!f)
+        return NULL;
+    sprite_t *s = malloc(sizeof(sprite_t));
+    if (!s)
+        return NULL;
+    s->type = TEXT;
+    s->font = f;
+    assign_sprite_text(s, text);
+    s->x = x;
+    s->y = y;
+    s->z = z;
+    add_sprite_to_list(s, z);
+    return s;
+}
+
+/**
+ * @brief Изменяет текст в текстовом спрайте.
+ * @param s Указатель на текстовый спрайт.
+ * @param text Новый текст.
+ */
+void set_text(sprite_t *s, char *text)
+{
+    if (!s || s->type != TEXT)
+        return;
+    free(s->text);
+    assign_sprite_text(s, text);
+}
+
+/**
  * @brief Перемещает спрайт на новые координаты.
  * @param s Указатель на спрайт.
  * @param x Новая координата x спрайта.
@@ -246,6 +304,8 @@ void remove_sprite(sprite_t *s)
         first_sprite = s->next;
     if (s->next)
         s->next->prev = s->prev;
+    if (s->type == TEXT)
+        free(s->text);
     free(s);
 }
 
@@ -259,7 +319,7 @@ void clear_sprites(int z)
     sprite_t *s = first_sprite;
     sprite_t *next;
     while (s) {
-	if (s->pos.z == z) {
+	if (s->z == z) {
 	    next = s->next;
 	    remove_sprite(s);
 	} else
@@ -285,6 +345,9 @@ void draw_sprites()
                         draw_tile(*tiles++, x * tile_width, y * tile_height);
             }
             update_animation(anim);
+        } else if (s->type == TEXT) {
+            if (s->font && s->text)
+                show_text(s->font, s->text, s->x, s->y);
         } else {
             image_t *im = s->im;
             if (im && s->x < window_width && s->y < window_height && s->x + image_width(im) > 0 && s->y + image_height(im) > 0)

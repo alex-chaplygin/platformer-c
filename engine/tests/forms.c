@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "../forms.h"
+#include "test.h"
 
 //проверка создания пустой формы
 void test_create_form_empty()
