@@ -249,6 +249,25 @@ void remove_sprite(sprite_t *s)
     free(s);
 }
 
+/** 
+ * Очистить спрайты на слое
+ *
+ * @param z номер слоя
+ */
+void clear_sprites(int z)
+{
+    sprite_t *s = first_sprite;
+    sprite_t *next;
+    while (s) {
+	if (s->pos.z == z) {
+	    next = s->next;
+	    remove_sprite(s);
+	} else
+	    next = s->next;
+	s = next;
+    }
+}
+
 /**
  * @brief Отрисовывает спрайты в порядке z. Спрайты вне окна не рисуются,
  */
