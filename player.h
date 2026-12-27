@@ -1,12 +1,12 @@
 #ifndef PLAYER_H
 #define PLAYER_H
-
 #include "engine/engine.h"
 
 /// Объект игрока
 extern object_t *player_obj;
 
 int player_register_states();
+void player_fire_first(object_t *obj);
 
 // Уменьшает жизни, перемещает игрока в сохраненную позицию начала карты
 // Если жизней 0, то аварийный выход из программы

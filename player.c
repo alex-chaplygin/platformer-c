@@ -95,3 +95,13 @@ void player_restart()
     set_velocity(player_obj, vec3_create(0, 0, 0));
     object_set_state(player_obj, player_start_state);
 }
+
+/**
+ * Однократное действие при попадании игрока в огонь (состояние PLAYER_FIRE).
+ * Останавливает горизонтальное движение и задает угольку скорость подъема вверх.
+ * @param obj указатель на объект игрока
+ */
+void player_fire_first(object_t *obj)
+{
+    set_velocity(obj, vec3_create(0, 2, 0));
+}
