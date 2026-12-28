@@ -18,3 +18,6 @@ tags:
 
 clean:
 	rm *.o engine/*.o engine/audio/*.o
+
+test_player: player.o tests/player.o
+	gcc $^ -o /tmp/test_player && /tmp/test_player

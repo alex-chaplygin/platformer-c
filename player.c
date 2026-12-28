@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "engine/engine.h"
 #include "mont.h"
+#include "player.h"
 
 /// Максимальное число кадров в анимации игрока
 #define MAX_FRAMES 16
@@ -52,4 +53,26 @@ int player_register_states()
         && add_player_state(PLAYER_FIRE,        "hero_fire",        2, 8)
         && add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8)
         && add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8);
+}
+
+object_t *touched_enemy = NULL;
+
+void player_start_touch_enemy(object_t *obj)
+{
+    if (obj->sprite)
+        obj->sprite->anim->current_frame=0;
+    synth_play_note(NOTE_C4);
+}
+
+void player_touch_enemy(object_t *obj)
+{
+    animation_t *anim = obj->sprite->anim;
+    if (anim->current_frame < anim->frame_count - 1)
+        return;
+    if (touched_enemy) 
+    {
+        remove_object(touched_enemy);
+        touched_enemy = NULL;
+    }
+    player_restart();
 }
