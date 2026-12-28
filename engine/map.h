@@ -26,9 +26,6 @@ void map_add_object(map_t *map, object_t *obj);
 // пометить объект карты на удаление
 void map_remove_object(map_t *map, object_t *obj);
 
-// обновить состояние объектов карты и удалить помеченные после обхода
-void map_update(map_t *map);
-
 // изменить тайл на карте
 void set_map_tile(map_t *map, int row, int col, int tile);
 

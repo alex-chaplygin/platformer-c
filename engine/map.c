@@ -73,22 +73,6 @@ void map_remove_object(map_t *map, object_t *obj)
 }
 
 /**
- * @brief Обновляет объекты карты за один кадр и после обхода удаляет помеченные объекты.
- * @param map Карта.
- */
-void map_update(map_t *map)
-{
-    if (map == NULL)
-        return;
-    object_t *obj = map->objects->head;
-    while (obj != NULL) {
-        object_update(obj);
-        obj = obj->next;
-    }
-    list_remove_objects(map->objects);
-}
-
-/**
  * @brief Изменяет тайл на карте. Если клетки нет на карте, ничего не делает.
  * @param map Карта.
  * @param row Строка тайла.

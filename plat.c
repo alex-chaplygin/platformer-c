@@ -149,7 +149,7 @@ void create_cyan_door(map_t *m, int tx, int ty)
  */
 void init_plats()
 {
-    register_state(TRACK, NULL, NULL, NULL);
+    register_state(TRACK, NULL, fill_plat_tiles, NULL);
     register_state(PLATFORM, NULL, NULL, fill_plat_tiles);
     register_state(LASER_GATE, NULL, NULL, fill_plat_tiles);
     register_state(RED_DOOR, NULL, NULL, fill_plat_tiles);

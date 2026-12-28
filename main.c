@@ -46,42 +46,10 @@ map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     { [8] = room_10_9, [9] = room_10_10, [16] = room_10_17 },
 };
 
-// Функции, которые выполняются один раз при переходе в состояние
-void skull_left_first(object_t *obj)
-{
-    set_velocity(obj, vec3_create(-SKULL_SPEED, 0, 0));
-}
-
-void skull_right_first(object_t *obj)
-{
-    set_velocity(obj, vec3_create(SKULL_SPEED, 0, 0));
-}
-
-void skull_stand_first(object_t *obj)
-{
-    set_velocity(obj, vec3_create(0, 0, 0));
-}
-
-/**
- * Функция смены карты: печатает номер этажа и загружает его тайлы
- *
- * @param old бывшая карта
- * @param cur новая карта
- */
-void change_map(map_t *old, map_t *cur)
-{
-    char buf[30];
-    int floor = skull_obj->pos.y / (SCREEN_ROWS * TILE_SIZE) + 1;
-
-    printf("map changed, floor %d\n", floor);
-    sprintf(buf, "images/atlas%d.png", floor);
-    set_tiles(TILE_SIZE, TILE_SIZE, buf);
-}
-
 /** 
- * Установить экран на текущий этаж
+ * Сменить карту
  */
-void set_cur_screen()
+void change_map()
 {
     char buf[30];
     printf("set screen %d %d\n", cur_floor, cur_room);
@@ -95,10 +63,11 @@ void set_cur_screen()
 	cur_room = MAX_ROOM - 1;
     map_func f = all_rooms[cur_floor][cur_room];
     if (f) {
-	f(screen);
+	map_t *m = f(screen);
 	sprintf(buf, "images/atlas%d.png", cur_floor + 1);
 	set_tiles(TILE_SIZE, TILE_SIZE, buf);
-	set_screen(screen, SCREEN_COLS, SCREEN_ROWS);
+	map_free(get_current_map());
+	set_current_map(m);
     }
 }
 
@@ -109,44 +78,19 @@ void set_cur_screen()
  */
 void key_pressed(char key)
 {
-    if (key == 'a') {
-	object_set_state(skull_obj, SKULL_LEFT);
-	object_set_state(player_obj, PLAYER_WALK_LEFT);
-    } else if (key == 'd') {
-	object_set_state(skull_obj, SKULL_RIGHT);
-	object_set_state(player_obj, PLAYER_WALK_RIGHT);
-    } else if (key == 'w') {
-	object_set_state(skull_obj, SKULL_STAND);
-	set_velocity(skull_obj, vec3_create(0, -SKULL_SPEED, 0));
-	object_set_state(player_obj, PLAYER_LADDER);
-    } else if (key == 's') {
-	object_set_state(skull_obj, SKULL_STAND);
-	set_velocity(skull_obj, vec3_create(0, SKULL_SPEED, 0));
-	object_set_state(player_obj, PLAYER_ROPE);
-    } else if (key == 'i') {
+    if (key == 'i') {
 	cur_floor--;
-	set_cur_screen();
+	change_map();
     } else if (key == 'k') {
 	cur_floor++;
-	set_cur_screen();
+	change_map();
     } else if (key == 'j') {
 	cur_room--;
-	set_cur_screen();
+	change_map();
     } else if (key == 'l') {     
 	cur_room++;
-	set_cur_screen();
-    } else if (key == ' ') {
-	if (skull_obj->v.x > 0)
-	    object_set_state(player_obj, PLAYER_JUMP_RIGHT);
-	else
-	    object_set_state(player_obj, PLAYER_JUMP_LEFT);
-    } else if (key == 'f')
-	object_set_state(player_obj, PLAYER_FIRE);
-    else if (key == 'e')
-	object_set_state(player_obj, PLAYER_ENEMY);
-    else if (key == 'p')
-	object_set_state(player_obj, PLAYER_SPLAT);
-        else if (key == '=' || key == '+') {
+	change_map();
+    } else if (key == '=' || key == '+') {
 	add_life();
 	printf("lives: %d\n", lives_count());
     } else if (key == '-') {
@@ -162,34 +106,12 @@ void key_pressed(char key)
  */
 void key_released(char key)
 {
-    object_set_state(skull_obj, SKULL_STAND);
-    set_velocity(skull_obj, vec3_create(0, 0, 0));
-}
-
-/** 
- * Загрузка всех комнат в мир
- */
-void init_all_rooms()
-{
-    int tiles[SCREEN_ROWS * SCREEN_COLS];
-    map_func f;
-    world_init(MAX_ROOM, MAX_FLOOR);
-    set_map_size(SCREEN_COLS, SCREEN_ROWS);
-    for (int floor = 0; floor < MAX_FLOOR; floor++)
-	for (int room = 0; room < MAX_ROOM; room++) {
-	    f = all_rooms[floor][room];
-	    if (f)
-		set_map(f(tiles), floor, room);
-	}
-}
-
-#define ADD_OBJECT(id, state, x, y) add_object(create_object(id, vec3_create((x), (y), 1), (state)));    
+}   
 
 int main(int argc, char *argv[]) 
 {
     create_window(1280, 800);
-    set_tiles(TILE_SIZE, TILE_SIZE, "images/atlas1.png");
-
+    
     if (!player_register_states())
 	printf("No player images\n");
     init_plats();
@@ -198,27 +120,10 @@ int main(int argc, char *argv[])
     init_items();
     init_lives();
     init_skulls();
-    init_all_rooms();
-    printf("lives: %d\n", lives_count());
-    // объект с начальным состоянием (позиция, скорость, ускорение, id состояния)
-    skull_obj = create_object(SKULL_ID, vec3_create(640, 480, 1), SKULL_STAND);
-    player_obj = create_object(PLAYER_ID, vec3_create(140, 140, 1), PLAYER_STAND_RIGHT);
-    ADD_OBJECT(SNAKE_ID, SNAKE_LEFT, 760, 520);
-    ADD_OBJECT(BLUE_KEY_ID, ITEM_BLUE_KEY, 100, 200);
-    ADD_OBJECT(RED_KEY_ID, ITEM_RED_KEY, 200, 200);
-    ADD_OBJECT(CYAN_KEY_ID, ITEM_CYAN_KEY, 300, 200);
-    ADD_OBJECT(SWORD_ID, ITEM_SWORD, 400, 200);
-    ADD_OBJECT(TORCH_ID, ITEM_TORCH, 500, 200);
-    ADD_OBJECT(AMULET_ID, ITEM_AMULET, 600, 200);
-
-    add_object(skull_obj);
-    object_t *spider = create_object(SPIDER_ID, vec3_create(840, 140, 1), SPIDER_HORIZ);
-    set_velocity(spider, vec3_create(0, SKULL_SPEED, 0));
-    add_object(spider);
+    set_map_size(SCREEN_COLS, SCREEN_ROWS);
+    change_map();
     set_key_down(key_pressed);
     set_key_up(key_released);
-    set_onchange_map(change_map);
-    set_player_object(skull_obj);
     engine_run();
     return 0;
 }
