@@ -56,7 +56,11 @@ int player_register_states()
 }
 
 object_t *touched_enemy = NULL;
-
+/** 
+ * @brief Однократная функция состояния касания врага, перематывает анимацию на начало и проигрывает звук касания
+ *
+ * @param obj объект игрока
+ */
 void player_start_touch_enemy(object_t *obj)
 {
     if (obj->sprite)
@@ -64,6 +68,11 @@ void player_start_touch_enemy(object_t *obj)
     synth_play_note(NOTE_C4);
 }
 
+/** 
+ * @brief Многократная функция состояния касания врага
+ * 
+ * @param obj объект игрока
+*/
 void player_touch_enemy(object_t *obj)
 {
     animation_t *anim = obj->sprite->anim;
