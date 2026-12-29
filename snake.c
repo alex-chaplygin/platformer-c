@@ -25,6 +25,12 @@ static animation_t *load_snake_animation(void)
     return create_animation(frames, 4, 6, 1);
 }
 
+// создать змею, tx, ty - координаты в тайлах верхнего левого тайла (сделать общий макрос)
+void create_snake(map_t *m, int tx, int ty)
+{
+    CREATE_OBJECT(tx, ty, SNAKE_ID, SNAKE_LEFT);
+}
+
 /**
  * Инициализация состояний змейки
  */

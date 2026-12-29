@@ -68,3 +68,8 @@ enum {
 #define MAX_ROOM 20		/**< максимально число комнат в этаже*/
 #define LASER_GATE_HEIGHT 4	/**< Высота лазерных ворот в тайлах */
 #define DOOR_HEIGHT 4	/**< Высота двери в тайлах */
+
+#define CREATE_OBJECT(tx, ty, id, state) \
+    object_t *o = create_object(id, vec3_create(tx * TILE_SIZE, ty * TILE_SIZE, 1), state);\
+    map_add_object(m, o);    
+    
