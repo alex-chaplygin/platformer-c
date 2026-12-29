@@ -44,6 +44,11 @@ void draw_screen();
 void move_sprite(sprite_t *s, int x, int y);
 void remove_sprite(sprite_t *s);
 void clear_sprites(int z);
+void show_background();
+void hide_background();
+void show_sprites();
+void hide_sprites();
+void clear_screen();
 
 extern int tile_width;
 extern int tile_height;

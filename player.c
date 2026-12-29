@@ -2,10 +2,14 @@
 #include <stdlib.h>
 #include "engine/engine.h"
 #include "mont.h"
+#include "generator.h"
 
 /// Максимальное число кадров в анимации игрока
 #define MAX_FRAMES 16
-
+object_t *player_object; // объект игрока
+int x; // координата x игрока
+int y; // координата y игрока
+int state; // текущее состояние игрока
 /**
  * Функция загрузки кадров и регистрации
  * состояния игрока
@@ -52,4 +56,38 @@ int player_register_states()
         && add_player_state(PLAYER_FIRE,        "hero_fire",        2, 8)
         && add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8)
         && add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8);
+}
+
+/**
+ * Функция смены карты, если игрок переходит на другую карту
+ * при этом сохраняются координаты и состояние игрока
+ *
+ * @param old указатель на старую карту
+ * @param new указатель на новую карту
+ */
+void player_change_map(map_t *old, map_t *new)
+{
+    int map_w = SCREEN_COLS * TILE_SIZE;
+    int map_h = SCREEN_ROWS * TILE_SIZE;
+    int x_new = 5 * TILE_SIZE;
+    int y_new = 15 * TILE_SIZE;
+    int state_new = PLAYER_STAND_RIGHT;
+    if (player_object && old) {
+        x_new = player_object->pos.x;
+        y_new = player_object->pos.y;
+        state_new = player_object->current_state;
+        if (x_new < 0) 
+            x_new = map_w - TILE_SIZE;
+        else if (x_new >= map_w)
+            x_new = 0;
+        if (y_new < 0) 
+            y_new = map_h - TILE_SIZE;
+        else if (y_new >= map_h)
+            y_new = 0;
+    }
+    x = x_new;
+    y = y_new;
+    state = state_new;
+    player_object = create_object(PLAYER_ID, vec3_create(x, y, 1), state);
+    map_add_object(new, player_object);
 }

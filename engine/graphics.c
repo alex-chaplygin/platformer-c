@@ -20,6 +20,8 @@ image_t *atlas = NULL;
 int tile_width = 0;
 int tile_height = 0;
 int tiles_in_row = 0;
+int background_visible = 1; // флаг видимости фона
+int sprites_visible = 1; // флаг видимости спрайтов
 sprite_t *first_sprite = NULL;
 
 /*
@@ -147,6 +149,10 @@ static void draw_map(int *map, int x, int y)
  */
 void draw_background()
 {
+    if (!background_visible) {
+        clear_window();
+        return;
+    }
     if (!atlas)
         return;
     int screen_w = screen_cols * tile_width;
@@ -333,6 +339,8 @@ void clear_sprites(int z)
  */
 void draw_sprites()
 {
+    if (!sprites_visible)
+        return;
     for (sprite_t *s = first_sprite; s; s = s->next) {
         if (s->type == ANIMATION) {
             animation_t *anim = s->anim;
@@ -356,6 +364,58 @@ void draw_sprites()
                 draw_image(im, s->x, s->y);
         }
     }
+}
+
+/**
+ * @brief Показывает фон.
+ */
+void show_background()
+{
+    background_visible = 1;
+}
+
+/**
+ * @brief Скрывает фон.
+ */
+void hide_background()
+{
+    background_visible = 0;
+}
+
+/**
+ * @brief Показывает спрайты.
+ */
+void show_sprites()
+{
+    sprites_visible = 1;
+}
+
+/**
+ * @brief Скрывает спрайты.
+ */
+void hide_sprites()
+{
+    sprites_visible = 0;
+}
+
+/**
+ * @brief Очищает все экраны и список спрайтов.
+ */
+void clear_screen()
+{
+    for (int i = 0; i < 4; i++)
+        screens[i] = NULL;
+    screen_cols = 0;
+    screen_rows = 0;
+    sprite_t *s = first_sprite;
+    while (s) {
+        sprite_t *next = s->next;
+        if (s->type == TEXT)
+            free(s->text);
+        free(s);
+        s = next;
+    }
+    first_sprite = NULL;
 }
 
 /**

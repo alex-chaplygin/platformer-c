@@ -13,6 +13,7 @@ int is_quit();
 void update_window();
 void set_key_down(void (*func)(char));
 void set_key_up(void (*func)(char));
+void clear_window();
 
 extern int window_width;
 extern int window_height;

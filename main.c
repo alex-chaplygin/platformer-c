@@ -19,6 +19,7 @@
 #include "snake.h"
 #include "items.h"
 #include "lives.h"
+#include "player.h"
 
 /// Объект игрока
 object_t* player_obj;
@@ -28,6 +29,7 @@ object_t* skull_obj;
 int cur_floor = 0;
 /// Текущая комната
 int cur_room = 0;
+int has_torch = 0; // флаг наличия факела
 /// экран
 int screen[SCREEN_ROWS * SCREEN_COLS];
 
@@ -47,7 +49,9 @@ map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
 };
 
 /** 
- * Сменить карту
+ * Сменить карту, если нет факела на последних этажах,
+ * то фон скрывается, 
+ * добавляет игрока на новую карту, с учетом того откуда он пришел
  */
 void change_map()
 {
@@ -63,11 +67,17 @@ void change_map()
 	cur_room = MAX_ROOM - 1;
     map_func f = all_rooms[cur_floor][cur_room];
     if (f) {
+    map_t *old = get_current_map();
 	map_t *m = f(screen);
 	sprintf(buf, "images/atlas%d.png", cur_floor + 1);
 	set_tiles(TILE_SIZE, TILE_SIZE, buf);
-	map_free(get_current_map());
+    player_change_map(old, m);
+	map_free(old);
 	set_current_map(m);
+    if (cur_floor >= MAX_FLOOR - 3 && !has_torch)
+	    hide_background();
+	else
+	    show_background();
     }
 }
 

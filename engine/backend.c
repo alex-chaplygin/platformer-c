@@ -179,3 +179,11 @@ void update_window()
     }
     last_frame_time = SDL_GetTicks();
 }
+/**
+ * @brief Очищает окно, заполняя его черным цветом.
+ */
+void clear_window()
+{
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+}
