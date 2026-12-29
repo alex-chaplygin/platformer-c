@@ -340,9 +340,11 @@ void draw_sprites()
                 draw_animation(anim, s->x, s->y);
             else if (s->anim->type == ANIM_TILE) {
                 int *tiles = anim->tiles + anim->current_frame * anim->width * anim->height;
-                for (int y = s->y; y < s->y + anim->height; y++)
-                    for (int x = s->x; x < s->x + anim->width; x++)
-                        draw_tile(*tiles++, x * tile_width, y * tile_height);
+		int x = s->x;
+		int y = s->y; 
+                for (int j = 0; j < anim->height; j++, y += tile_height)
+                    for (int i = 0, x = s->x; i < anim->width; i++, x += tile_width)
+                        draw_tile(*tiles++, x, y);
             }
             update_animation(anim);
         } else if (s->type == TEXT) {
