@@ -27,8 +27,8 @@ enum {
     TILE_LADDER_RIGHT,
     TILE_LADDER_TOP_LEFT,   ///< Левая половина верхушки лестницы в кладке
     TILE_LADDER_TOP_RIGHT,  ///< Правая половина верхушки лестницы в кладке
-    TILE_COL_LEFT,
     TILE_COL_RIGHT,
+    TILE_COL_LEFT,
     TILE_FIRE_1,
     TILE_FIRE_2,
     TILE_FIRE_3,
@@ -90,3 +90,5 @@ void create_torch(map_t *m, int tx, int ty);
 void create_sword(map_t *m, int tx, int ty);
 void create_amulet(map_t *m, int tx, int ty);
 void create_jewel(map_t *m, int tx, int ty);
+void fill_flames(int *map, int x, int y, int width, int phase);
+void fill_lava(int *map, int x, int y, int width, int phase);
