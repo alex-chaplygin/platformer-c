@@ -110,7 +110,7 @@ void key_released(char key)
 
 int main(int argc, char *argv[]) 
 {
-    create_window(1280, 800);
+    create_window(1280, 800, "Montezuma's revenge");
     
     if (!player_register_states())
 	printf("No player images\n");
