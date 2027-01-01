@@ -35,6 +35,16 @@ int add_player_state(int id, const char *name, int count, int speed)
 }
 
 /**
+ * Однократное действие при попадании игрока в огонь (состояние PLAYER_FIRE).
+ * Останавливает горизонтальное движение и задает угольку скорость подъема вверх.
+ * @param obj указатель на объект игрока
+ */
+void player_fire_first(object_t *obj)
+{
+    set_velocity(obj, vec3_create(0, PLAYER_FIRE_SPEED, 0));
+}
+
+/**
  * Функция регистрации всех состояний игрока
  *
  * @return 1, если зарегистрированы все, иначе 0

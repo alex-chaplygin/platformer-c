@@ -64,6 +64,7 @@ enum {
 
 #define SKULL_SPEED 2 // Скорость черепа
 #define SPIDER_SPEED 2 // Скорость паука
+#define PLAYER_FIRE_SPEED -4 // Скорость вертикального движения игрока после попадания в огонь
 
 #define TILE_SIZE 32		/**< размер тайла */
 #define MAX_FLOOR 10		/**< число этажей */
