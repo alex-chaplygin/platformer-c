@@ -43,7 +43,10 @@ map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     { [1] = room_7_2, [2] = room_7_3, [3] = room_7_4, [9] = room_7_10, [12] = room_7_13 },
     { [0] = room_8_1,[1] = room_8_2, [2] = room_8_3, [3] = room_8_4, [5] = room_8_6, [6] = room_8_7, [7] = room_8_8, [8] = room_8_9, [9] = room_8_10, [10] = room_8_11, [11] = room_8_12, [12] = room_8_13, [13] = room_8_14, [14] = room_8_15 },
     { [9] = room_9_10},
-    { [8] = room_10_9, [9] = room_10_10, [16] = room_10_17 },
+    { room_10_1, room_10_2, room_10_3, room_10_4, room_10_5,
+      room_10_6, room_10_7, room_10_8, room_10_9, room_10_10,
+      room_10_11, room_10_12, room_10_13, room_10_14, room_10_15,
+      room_10_16, room_10_17, room_10_18, room_10_19 },
 };
 
 /** 
@@ -64,7 +67,11 @@ void change_map()
     map_func f = all_rooms[cur_floor][cur_room];
     if (f) {
 	map_t *m = f(screen);
-	sprintf(buf, "images/atlas%d.png", cur_floor + 1);
+	if (cur_floor == 9 && cur_room >= 8 && cur_room <= 10) {
+	    sprintf(buf, "images/atlas%d_blue.png", cur_floor + 1);
+	} else {
+	    sprintf(buf, "images/atlas%d.png", cur_floor + 1);
+	}
 	set_tiles(TILE_SIZE, TILE_SIZE, buf);
 	map_free(get_current_map());
 	set_current_map(m);
