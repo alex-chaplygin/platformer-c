@@ -40,6 +40,7 @@ enum {
     TILE_LASER_1,
     TILE_LASER_2,
 };
+
 #define SCREEN_ROWS 25
 #define SCREEN_COLS 40 
 
@@ -53,6 +54,9 @@ void build_rope(int *map, int x, int y, int length);
 void build_track(int *map, int x, int y, int length);
 void build_column(int *map, int x, int y, int length);
 void build_stairs(int *map, int x, int y, int length);
+void fill_flames(int *map, int x, int y, int width, int phase);
+void fill_lava(int *map, int x, int y, int width, int phase);
+void map_mirror(int *map);
 
 // создать череп, tx, ty - координаты в тайлах верхнего левого тайла (сделать общий макрос)
 // dir - направление, 1 - вправо, -1 - влево
@@ -90,5 +94,3 @@ void create_torch(map_t *m, int tx, int ty);
 void create_sword(map_t *m, int tx, int ty);
 void create_amulet(map_t *m, int tx, int ty);
 void create_jewel(map_t *m, int tx, int ty);
-void fill_flames(int *map, int x, int y, int width, int phase);
-void fill_lava(int *map, int x, int y, int width, int phase);

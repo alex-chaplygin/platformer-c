@@ -14,6 +14,8 @@ map_t *room_4_2(int *map);
 map_t *room_4_3(int *map);
 map_t *room_4_4(int *map);
 map_t *room_4_5(int *map);
+map_t *room_4_6(int *map);
+map_t *room_4_7(int *map);
 
 /// Генераторы комнат пятого этажа
 map_t *room_5_1(int *map);

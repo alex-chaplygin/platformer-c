@@ -18,7 +18,6 @@
 #include "spider.h"
 #include "snake.h"
 #include "items.h"
-#include "lives.h"
 
 /// Объект игрока
 object_t* player_obj;
@@ -37,7 +36,7 @@ map_func all_rooms[MAX_FLOOR][MAX_ROOM] = {
     {room_1_1},
     {room_2_1, room_2_2, room_2_3},
     {room_3_1, room_3_2, room_3_3, room_3_4, room_3_5},
-    { room_4_1, room_4_2, room_4_3, room_4_4, room_4_5 },
+    { room_4_1, room_4_2, room_4_3, room_4_4, room_4_5, room_4_6, room_4_7 },
     { [0] = room_5_1, [3] = room_5_4, [5] = room_5_6, [6] = room_5_7, [7] = room_5_8 },
     { [0] = room_6_1, [2] = room_6_3, [7] = room_6_8, [9] = room_6_10 },
     { [1] = room_7_2, [2] = room_7_3, [3] = room_7_4, [9] = room_7_10, [12] = room_7_13 },
