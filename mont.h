@@ -62,7 +62,8 @@ enum {
     OPEN_DOOR,       /// Открытая дверь
 };
 
-#define SKULL_SPEED 2 // Скорость черепа в состояниях
+#define SKULL_SPEED 2 // Скорость черепа
+#define SPIDER_SPEED 2 // Скорость паука
 
 #define TILE_SIZE 32		/**< размер тайла */
 #define MAX_FLOOR 10		/**< число этажей */

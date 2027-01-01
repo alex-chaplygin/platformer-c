@@ -64,6 +64,11 @@ void create_fast_skull(map_t *m, int tx, int ty, int dir);
 void create_slow_jump_skull(map_t *m, int tx, int ty, int dir);
 void create_fast_jump_skull(map_t *m, int tx, int ty, int dir);
 
+// создать паука, tx, ty - координаты в тайлах верхнего левого тайла (сделать общий макрос)
+// dir - направление, 1 - вправо, -1 - влево
+void create_slow_spider(map_t *m, int tx, int ty, int dir);
+void create_fast_spider(map_t *m, int tx, int ty, int dir);
+
 // создать конвейер на карте tx, ty - координаты в тайлах левого тайла
 void create_track(map_t *m, int tx, int ty, int length, int dir);
 
