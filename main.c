@@ -19,11 +19,8 @@
 #include "snake.h"
 #include "items.h"
 #include "lives.h"
+#include "input.h"
 
-/// Объект игрока
-object_t* player_obj;
-/// Череп
-object_t* skull_obj;
 /// Текущий этаж
 int cur_floor = 0;
 /// Текущая комната
@@ -67,70 +64,31 @@ void change_map()
     map_func f = all_rooms[cur_floor][cur_room];
     if (f) {
 	map_t *m = f(screen);
-	if (cur_floor == 9 && cur_room >= 8 && cur_room <= 10) {
+	if (cur_floor == 9 && cur_room >= 8 && cur_room <= 10)
 	    sprintf(buf, "images/atlas%d_blue.png", cur_floor + 1);
-	} else {
+	else
 	    sprintf(buf, "images/atlas%d.png", cur_floor + 1);
-	}
 	set_tiles(TILE_SIZE, TILE_SIZE, buf);
 	map_free(get_current_map());
+	map_add_object(m, player_object);
 	set_current_map(m);
     }
 }
 
-/** 
- * Обработка нажатия клавиши
- *
- * @param key клавиша
- */
-void key_pressed(char key)
-{
-    if (key == 'i') {
-	cur_floor--;
-	change_map();
-    } else if (key == 'k') {
-	cur_floor++;
-	change_map();
-    } else if (key == 'j') {
-	cur_room--;
-	change_map();
-    } else if (key == 'l') {     
-	cur_room++;
-	change_map();
-    } else if (key == '=' || key == '+') {
-	add_life();
-	printf("lives: %d\n", lives_count());
-    } else if (key == '-') {
-	remove_life();
-	printf("lives: %d\n", lives_count());
-    }
-}
-
-/** 
- * Отпускание клавиши
- *
- * @param key символ
- */
-void key_released(char key)
-{
-}   
-
 int main(int argc, char *argv[]) 
 {
     create_window(1280, 800, "Montezuma's revenge");
-    
-    if (!player_register_states())
-	printf("No player images\n");
     init_plats();
     init_spider();
     init_snake();
     init_items();
     init_lives();
     init_skulls();
+    init_player();
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
     change_map();
-    set_key_down(key_pressed);
-    set_key_up(key_released);
+    set_key_down(mont_key_down);
+    set_key_up(mont_key_up);
     engine_run();
     return 0;
 }

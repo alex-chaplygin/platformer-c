@@ -1,8 +1,8 @@
 #ifndef COLLISION_H
 #define COLLISION_H
 
-typedef struct object object_t; //предварительное объявление структуры object_t
 typedef struct map map_t; //предварительное объявление структуры map_t
+typedef struct object_t object_t;
 
 /**
  * @brief Тип функции коллизии для тайлов.

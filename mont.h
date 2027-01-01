@@ -65,6 +65,9 @@ enum {
 #define SKULL_SPEED 2 // Скорость черепа
 #define SPIDER_SPEED 2 // Скорость паука
 #define PLAYER_FIRE_SPEED -4 // Скорость вертикального движения игрока после попадания в огонь
+#define PLAYER_SIZE 3 // Размер игрока в тайлах
+#define PLAYER_SPEED 4 // Скорость игрока
+#define PLAYER_ACC 1 // Ускорение игрока при прыжке
 
 #define TILE_SIZE 32		/**< размер тайла */
 #define MAX_FLOOR 10		/**< число этажей */
@@ -76,3 +79,7 @@ enum {
     object_t *o = create_object(id, vec3_create(tx * TILE_SIZE, ty * TILE_SIZE, 1), state);\
     map_add_object(m, o);    
     
+/// Текущий этаж
+extern int cur_floor;
+/// Текущая комната
+extern int cur_room;

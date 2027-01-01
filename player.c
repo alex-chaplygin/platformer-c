@@ -5,6 +5,8 @@
 
 /// Максимальное число кадров в анимации игрока
 #define MAX_FRAMES 16
+/// Глобальный объект игрока
+object_t *player_object;
 
 /**
  * Функция загрузки кадров и регистрации
@@ -14,9 +16,11 @@
  * @param name имя файлов кадров
  * @param count число кадров
  * @param speed скорость смены кадров
+ * @param f однократная функция
+ * @param f2 многократная функция
  * @return 1 при успехе, 0 при ошибке
  */
-int add_player_state(int id, const char *name, int count, int speed)
+void add_player_state(int id, const char *name, int count, int speed, void *f, void *f2)
 {
     image_t *frames[MAX_FRAMES];
     char path[64];
@@ -24,14 +28,9 @@ int add_player_state(int id, const char *name, int count, int speed)
     for (int i = 0; i < count; i++) {
         snprintf(path, sizeof(path), "images/player/%s_%d.png", name, i);
         frames[i] = load_image(path);
-        if (!frames[i])
-            return 0;
     }
     animation_t *anim = create_animation(frames, count, speed, 1);
-    if (!anim)
-        return 0;
-    register_state(id, anim, NULL, NULL);
-    return 1;
+    register_state(id, anim, f, f2);
 }
 
 /**
@@ -45,21 +44,22 @@ void player_fire_first(object_t *obj)
 }
 
 /**
- * Функция регистрации всех состояний игрока
- *
- * @return 1, если зарегистрированы все, иначе 0
+ * регистрирует все состояния игрока
+ * регистрирует все функции столкновений
+ * создает объект игрока
  */
-int player_register_states()
+void init_player()
 {
-    return add_player_state(PLAYER_STAND_RIGHT, "hero_stand_right", 1, 6)
-        && add_player_state(PLAYER_STAND_LEFT,  "hero_stand_left",  1, 6)
-        && add_player_state(PLAYER_WALK_RIGHT,  "hero_walk_right",  4, 6)
-        && add_player_state(PLAYER_WALK_LEFT,   "hero_walk_left",   4, 6)
-        && add_player_state(PLAYER_JUMP_RIGHT,  "hero_jump_right",  1, 6)
-        && add_player_state(PLAYER_JUMP_LEFT,   "hero_jump_left",   1, 6)
-        && add_player_state(PLAYER_LADDER,      "hero_climb",       2, 8)
-        && add_player_state(PLAYER_ROPE,        "hero_rope",        2, 8)
-        && add_player_state(PLAYER_FIRE,        "hero_fire",        2, 8)
-        && add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8)
-        && add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8);
+    add_player_state(PLAYER_STAND_RIGHT, "hero_stand_right", 1, 6, NULL, NULL);
+    add_player_state(PLAYER_STAND_LEFT,  "hero_stand_left",  1, 6, NULL, NULL);
+    add_player_state(PLAYER_WALK_RIGHT,  "hero_walk_right",  4, 6, NULL, NULL);
+    add_player_state(PLAYER_WALK_LEFT,   "hero_walk_left",   4, 6, NULL, NULL);
+    add_player_state(PLAYER_JUMP_RIGHT,  "hero_jump_right",  1, 6, NULL, NULL);
+    add_player_state(PLAYER_JUMP_LEFT,   "hero_jump_left",   1, 6, NULL, NULL);
+    add_player_state(PLAYER_LADDER,      "hero_climb",       2, 8, NULL, NULL);
+    add_player_state(PLAYER_ROPE,        "hero_rope",        2, 8, NULL, NULL);
+    add_player_state(PLAYER_FIRE,        "hero_fire",        2, 8, NULL, NULL);
+    add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8, NULL, NULL);
+    add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8, NULL, NULL);
+    player_object = create_object(PLAYER_ID, vec3_create(100, 494, 1), PLAYER_STAND_RIGHT);
 }
