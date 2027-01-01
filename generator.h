@@ -77,3 +77,11 @@ void create_laser_gate(map_t *m, int tx, int ty);
 void create_blue_door(map_t *m, int tx, int ty);
 void create_red_door(map_t *m, int tx, int ty);
 void create_cyan_door(map_t *m, int tx, int ty);
+
+void create_blue_key(map_t *m, int tx, int ty);
+void create_red_key(map_t *m, int tx, int ty);
+void create_cyan_key(map_t *m, int tx, int ty);
+void create_torch(map_t *m, int tx, int ty);
+void create_sword(map_t *m, int tx, int ty);
+void create_amulet(map_t *m, int tx, int ty);
+void create_jewel(map_t *m, int tx, int ty);

@@ -45,6 +45,11 @@ void create_amulet(map_t *m, int tx, int ty)
     CREATE_OBJECT(tx, ty, AMULET_ID, ITEM_AMULET);
 }
 
+void create_jewel(map_t *m, int tx, int ty)
+{
+    CREATE_OBJECT(tx, ty, JEWEL_ID, ITEM_JEWEL);
+}
+
 /** 
  * Зарегистрировать все состояния предметов
  */
@@ -56,4 +61,5 @@ void init_items()
     add_item_state(ITEM_TORCH, "torch");
     add_item_state(ITEM_SWORD, "sword");
     add_item_state(ITEM_AMULET, "amulet");
+    add_item_state(ITEM_JEWEL, "jewel");
 }

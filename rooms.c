@@ -163,4 +163,7 @@ map_t * room_2_3(int *map)
     build_stairs(map, 20, 9, 5);
     build_stairs(map, 12, 14, 6);
     build_stairs(map, 19, 20, 5);
-map_t *m = create_map(map); return m; }
+    map_t *m = create_map(map);
+    create_jewel(m, 26, 10);
+    return m;
+}

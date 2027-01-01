@@ -51,6 +51,7 @@ enum {
     ITEM_TORCH,			/**< Факел */
     ITEM_SWORD,			/**< Меч */
     ITEM_AMULET,		/**< Амулет */
+    ITEM_JEWEL, 		/**< Драгоценность */
     /// Препятствия
     TRACK,           /// Конвеер
     PLATFORM,        /// Исчезающая платформа
