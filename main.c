@@ -70,7 +70,7 @@ void change_map()
 	    sprintf(buf, "images/atlas%d.png", cur_floor + 1);
 	set_tiles(TILE_SIZE, TILE_SIZE, buf);
 	map_free(get_current_map());
-	map_add_object(m, player_object);
+	//	map_add_object(m, player_object);
 	set_current_map(m);
     }
 }
