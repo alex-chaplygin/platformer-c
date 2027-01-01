@@ -57,11 +57,12 @@ map_t *room_4_1(int *map)
  */
 map_t *room_4_2(int *map)
 {
-    room_4_3(map);
+    map_t *m2 = room_4_3(map);
     build_stairs(map, 19, 0, 9);
     map_fill_tiles(map, 0, 9, SCREEN_COLS, SCREEN_ROWS - 9, TILE_WALL);
     map_t *m = create_map(map);
     create_laser_gate(m, 30, 5);
+    map_free(m2);
     return m;
 }
 
@@ -150,7 +151,7 @@ map_t *room_4_4(int *map)
  */
 map_t *room_4_5(int *map)
 {
-    room_4_3(map);
+    map_t *m2 = room_4_3(map);
     map_fill_tiles(map, 0, 4, 7, 1, TILE_WALL);
     map_fill_tiles(map, 32, 4, 8, 1, TILE_WALL);
     build_stairs(map, 19, 0, 9);
@@ -164,6 +165,7 @@ map_t *room_4_5(int *map)
     map_fill_tiles(map, 0, 9, 19, SCREEN_ROWS - 9, TILE_WALL);
     map_fill_tiles(map, 21, 9, 19, SCREEN_ROWS - 9, TILE_WALL);
     map_t *m = create_map(map);
+    map_free(m2);
     return m; 
 }
 
@@ -174,13 +176,14 @@ map_t *room_4_5(int *map)
  */
 map_t *room_4_6(int *map)
 {
-    room_2_3(map);
+    map_t *m2 = room_2_3(map);
     map_mirror(map);
     for (int i = 0; i < SCREEN_ROWS * SCREEN_COLS; i++)
         if (map[i] == TILE_COL_LEFT || map[i] == TILE_COL_RIGHT)
             map[i] = TILE_EMPTY;
     build_stairs(map, 19, 0, 9);
     map_t *m = create_map(map);
+    map_free(m2);
     return m; 
 }
 
@@ -190,7 +193,5 @@ map_t *room_4_6(int *map)
  */
 map_t *room_4_7(int *map)
 {
-    room_3_5(map);
-    map_t *m = create_map(map);
-    return m; 
+    return room_3_5(map);
 }

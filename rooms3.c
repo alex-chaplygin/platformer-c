@@ -10,9 +10,10 @@
  */
 map_t *room_3_1(int *map)
 {
-    room_3_3(map);
+    map_t *m2 = room_3_3(map);
     map_fill_tiles(map, 10, 4, 1, 8, TILE_WALL);
     map_t *m = create_map(map);
+    map_free(m2);
     return m;
 }
 
@@ -191,8 +192,9 @@ map_t *room_3_4(int *map)
  */
 map_t *room_3_5(int *map)
 {
-	room_3_3(map);
+	map_t *m2 = room_3_3(map);
         map_fill_tiles(map, 36, 4, 1, 8, TILE_WALL);
 	map_t *m = create_map(map);
+	map_free(m2);
 	return m;
 }
