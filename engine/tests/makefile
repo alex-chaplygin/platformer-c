@@ -13,3 +13,11 @@ test_backend: ../backend.o ../image.o backend.o
 # модульный тест objects_list
 test_objects_list: ../objects_list.o objects_list.o
 	gcc $^ -o /tmp/objects_list && /tmp/objects_list
+
+# модульное тестирование форм
+test_forms: ../forms.o forms.o
+	gcc $^ -o /tmp/test_forms && /tmp/test_forms
+
+# модульное тестирование коллизий
+test_collision: ../collision.o collision.o
+	gcc $^ -o /tmp/test_collision && /tmp/test_collision
