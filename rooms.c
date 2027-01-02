@@ -111,7 +111,7 @@ map_t * room_2_2(int *map)
     build_stairs(map, 30, 9, 11);
     build_track(map, 16, 17, 8);
     map_t *m = create_map(map);
-    create_slow_skull(m, 20, 10, 1);
+    create_slow_skull(m, 12, 18, 1);
     create_cyan_door(m, 4, 5);
     create_cyan_door(m, 36, 5);
     return m;

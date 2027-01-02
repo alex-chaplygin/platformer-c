@@ -1,6 +1,9 @@
 #ifndef SKULL_H
 #define SKULL_H
 
+// Горизонтальное движение черепа
+void skull_horiz_move(object_t *obj);
+
 // инициализация всех состояний черепов
 void init_skulls();
 

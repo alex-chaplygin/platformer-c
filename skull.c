@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "engine/engine.h"
 #include "mont.h"
+#include "generator.h"
+#include "skull.h"
 
 /**
  * @brief Внутренняя функция создания анимации черепа с выбором направления.
@@ -23,6 +25,36 @@ static animation_t *load_skull_animation(int reverse)
     return create_animation(frames, 8, 6, 1);
 }
 
+/**
+ * Горизонтальное движение черепа
+ *
+ * @param obj череп
+ */
+void skull_horiz_move(object_t *obj)
+{
+    map_t *map = get_current_map();
+    if (map == NULL || obj->v.x == 0)
+        return;
+
+    image_t *im = obj->state->animation->frames[0];
+    int x = obj->pos.x;
+    int y = obj->pos.y;
+    int vx = obj->v.x;
+    int w = image_width(im);
+    int h = image_height(im);
+    // край черепа по ходу движения
+    int pos_x = (vx < 0) ? x : x + w - 1;
+    // тайл по ходу движения
+    int tile_ahead = get_map_vector_tile(map, pos_x, y, vx, 0);
+    // тайл внизу по ходу движения
+    int tile_ahead_under = get_map_vector_tile(map, pos_x, y, vx, h + TILE_SIZE/2);
+    if (tile_ahead != TILE_EMPTY && tile_ahead != TILE_LADDER_LEFT && tile_ahead != TILE_LADDER_RIGHT
+	|| tile_ahead_under == TILE_EMPTY) {
+        obj->v.x = -obj->v.x;
+        object_set_state(obj, obj->v.x > 0 ? SKULL_RIGHT : SKULL_LEFT);
+    }
+}
+
 /** 
  * инициализация всех состояний черепов
  */
@@ -30,8 +62,8 @@ void init_skulls()
 {
     image_t* stand_frames[1] = { load_image("images/skull/skull_0.png") };
     
-    register_state(SKULL_LEFT, load_skull_animation(1), NULL, NULL);
-    register_state(SKULL_RIGHT, load_skull_animation(0), NULL, NULL);
+    register_state(SKULL_LEFT, load_skull_animation(1), NULL, skull_horiz_move);
+    register_state(SKULL_RIGHT, load_skull_animation(0), NULL, skull_horiz_move);
     register_state(SKULL_STAND, create_animation(stand_frames, 1, 6, 1), NULL, NULL);    
 }
 
