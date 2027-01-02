@@ -49,6 +49,7 @@ void skull_horiz_move(object_t *obj)
     // тайл внизу по ходу движения
     int tile_ahead_under = get_map_vector_tile(map, pos_x, y, vx, h + TILE_SIZE/2);
     if (tile_ahead != TILE_EMPTY && tile_ahead != TILE_LADDER_LEFT && tile_ahead != TILE_LADDER_RIGHT
+	&& tile_ahead != TILE_LASER_1 && tile_ahead != TILE_LASER_2
 	|| tile_ahead_under == TILE_EMPTY) {
         obj->v.x = -obj->v.x;
         object_set_state(obj, obj->v.x > 0 ? SKULL_RIGHT : SKULL_LEFT);
@@ -72,7 +73,7 @@ void init_skulls()
 void create_slow_skull(map_t *m, int tx, int ty, int dir)
 {
     int s = (dir > 0) ? SKULL_RIGHT : SKULL_LEFT;
-    object_t *o = create_object(SKULL_ID, vec3_create(tx * TILE_SIZE, ty * TILE_SIZE, 1), s);
+    object_t *o = create_object(SKULL_ID, vec3_create(tx * TILE_SIZE, ty * TILE_SIZE, 2), s);
     set_velocity(o, vec3_create(dir * SKULL_SPEED, 0, 0));
     map_add_object(m, o);
 }
