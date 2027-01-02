@@ -28,8 +28,8 @@ animation_t *spider_animation()
 void init_spider()
 {
     animation_t *a = spider_animation();
-    register_state(SPIDER_HORIZ, a, NULL, NULL);
-    register_state(SPIDER_VERT, a, NULL, NULL);
+    register_state(SPIDER_HORIZ, a, NULL, NULL, NULL);
+    register_state(SPIDER_VERT, a, NULL, NULL, NULL);
 }
 
 // создать паука, tx, ty - координаты в тайлах верхнего левого тайла (сделать общий макрос)

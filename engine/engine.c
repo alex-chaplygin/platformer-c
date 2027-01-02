@@ -13,7 +13,7 @@ int map_height;
 /// текущая карта
 map_t *current_map = NULL;
 /// объект игрока
-object_t *player;
+object_t *player = NULL;
 /// пользовательская функция смены карты
 void (*onchange_map)();
 
@@ -75,6 +75,8 @@ void set_player_object(object_t *obj)
  */
 void check_change_map()
 {
+    if (!player)
+	return;
     image_t *im = player->state->animation->frames[0];
     int x = player->pos.x;
     int y = player->pos.y;
@@ -86,6 +88,42 @@ void check_change_map()
         onchange_map();
 }
 
+/** 
+ * Проверить на столкновение объекта с тайлами карты.
+ * Вызвать функцию обработчик
+ *
+ * @param obj объект
+ */
+void check_tile_collision(object_t *obj)
+{
+    form_t *form = get_current_form(obj);
+    if (!form)
+	return;
+    collision_t func = get_tile_collision_func(obj->type);
+    if (!func)
+	return;
+    image_t *im = animation_image(obj->state->animation);
+    // левый верхний угол области пересечений
+    int lx = obj->pos.x / tile_width;
+    int ly = obj->pos.y / tile_height;
+    // правый нижний угол области пересечений
+    int rx = (obj->pos.x + im->width) / tile_width;
+    int ry = (obj->pos.y + im->height) / tile_height;
+    int tile;
+    for (int y = ly; y <= ry; y++)
+	for (int x = lx; x <= rx; x++) {
+	    tile = current_map->tiles[y * current_map->width + x];
+	    if (!tile)
+		continue;
+	    if (!form_intersects_rect(form, obj->pos.x, obj->pos.y, x * tile_width, y * tile_height, tile_width, tile_height))
+		continue;
+	    func(obj, current_map, x, y, tile);
+	    // функция могла удалить объект
+            if (obj->current_state == -1)
+                return;
+	}
+}
+
 /**
  * Обновить мир за один кадр: глобальные объекты, затем объекты текущей карты.
  */
@@ -94,6 +132,7 @@ void world_update()
     object_list_t *objects = current_map->objects;
     for (object_t *o = objects->head; o != NULL; o = o->next)
         object_update(o);
+    check_tile_collision(player);
     list_remove_objects(objects);
     check_change_map();
 }

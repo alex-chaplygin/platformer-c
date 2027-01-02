@@ -117,6 +117,7 @@ int main(int argc, char *argv[])
     init_lives();
     init_skulls();
     init_player();
+    init_collisions(NUM_OBJECTS);
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
     set_onchange_map(on_change_map);
     change_map();    

@@ -6,6 +6,7 @@
 #include "animation.h"
 #include "graphics.h"
 #include "vec3.h"
+#include "forms.h"
 #include "object.h"
 #include "objects_list.h"
 #include "collision.h"

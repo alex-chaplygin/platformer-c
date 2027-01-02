@@ -36,7 +36,7 @@ void skull_horiz_move(object_t *obj)
     if (map == NULL || obj->v.x == 0)
         return;
 
-    image_t *im = obj->state->animation->frames[0];
+    image_t *im = animation_image(obj->state->animation);
     int x = obj->pos.x;
     int y = obj->pos.y;
     int vx = obj->v.x;
@@ -63,9 +63,9 @@ void init_skulls()
 {
     image_t* stand_frames[1] = { load_image("images/skull/skull_0.png") };
     
-    register_state(SKULL_LEFT, load_skull_animation(1), NULL, skull_horiz_move);
-    register_state(SKULL_RIGHT, load_skull_animation(0), NULL, skull_horiz_move);
-    register_state(SKULL_STAND, create_animation(stand_frames, 1, 6, 1), NULL, NULL);    
+    register_state(SKULL_LEFT, load_skull_animation(1), NULL, NULL, skull_horiz_move);
+    register_state(SKULL_RIGHT, load_skull_animation(0), NULL, NULL, skull_horiz_move);
+    register_state(SKULL_STAND, create_animation(stand_frames, 1, 6, 1), NULL, NULL, NULL);    
 }
 
 // создать череп, tx, ty - координаты в тайлах верхнего левого тайла (сделать общий макрос)

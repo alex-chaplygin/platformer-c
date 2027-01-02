@@ -124,3 +124,20 @@ void delete_object(object_t *obj)
     remove_sprite(obj->sprite);
     free(obj);
 }
+
+/** 
+ * Получить форму текущего кадра анимации объекта
+ *
+ * @param obj объект 
+ *
+ * @return указатель на форму
+ */
+form_t *get_current_form(object_t *obj)
+{
+    if (!obj || !obj->state || !obj->state->forms)
+	return NULL;
+    animation_t *anim = obj->state->animation;
+    if (!anim)
+	return NULL;
+    return &obj->state->forms[anim->current_frame];
+}

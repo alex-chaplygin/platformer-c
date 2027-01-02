@@ -41,5 +41,5 @@ void init_snake()
     if (!a)
         return;
 
-    register_state(SNAKE_LEFT, a, NULL, NULL);
+    register_state(SNAKE_LEFT, a, NULL, NULL, NULL);
 }

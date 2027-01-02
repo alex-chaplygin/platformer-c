@@ -8,6 +8,8 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "engine.h"
 
 state_t states[MAX_STATES];
@@ -20,12 +22,19 @@ state_t states[MAX_STATES];
  * @param f функция, выполняемая при первом переходе в состояние
  * @param u функция обновления состояния
  */
-void register_state(int id, animation_t *a, action_f f, action_f u)
+void register_state(int id, animation_t *a, form_t *forms, action_f f, action_f u)
 {
     if (id < 0 || id >= MAX_STATES)
         return;
     state_t *s = states + id;
     s->animation = a;
+    if (!a || !forms)
+	s->forms = forms;
+    else {
+	int size = a->frame_count * sizeof(form_t);
+	s->forms = malloc(size);
+	memcpy(s->forms, forms, size);
+    }
     s->first = f;
     s->update = u;
 }

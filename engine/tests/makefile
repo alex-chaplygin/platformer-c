@@ -1,4 +1,5 @@
 GRAPHICS=../graphics.o ../image.o ../backend.o ../animation.o ../font.o
+ENGINE=../engine.o ../vec3.o ../object.o ../collision.o ../states.o ../engine.o ../map.o ../objects_list.o ../forms.o
 CFLAGS=-fPIC -g
 LDFLAGS=-Wl,--no-as-needed -lSDL2 -lSDL2_image -lm
 
@@ -9,6 +10,10 @@ test_graphics: $(GRAPHICS) graphics.o
 # интеграционный тест backend
 test_backend: ../backend.o ../image.o backend.o
 	gcc $^ $(LDFLAGS) -o /tmp/backend && DBUS_FATAL_WARNINGS=0 /tmp/backend
+
+# интеграционный тест engine
+test_engine: $(ENGINE) $(GRAPHICS) engine.o
+	gcc $^ $(LDFLAGS) -o /tmp/engine && DBUS_FATAL_WARNINGS=0 /tmp/engine
 
 # модульный тест objects_list
 test_objects_list: ../objects_list.o objects_list.o

@@ -30,7 +30,7 @@ void add_player_state(int id, const char *name, int count, int speed, void *f, v
         frames[i] = load_image(path);
     }
     animation_t *anim = create_animation(frames, count, speed, 1);
-    register_state(id, anim, f, f2);
+    register_state(id, anim, NULL, f, f2);
 }
 
 /**

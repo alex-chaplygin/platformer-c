@@ -29,6 +29,8 @@ void set_accel(object_t* o, vec3_t a);
 void object_set_state(object_t *o, int state);
 void object_update(object_t *o);
 void delete_object(object_t *obj);
+// получить форму текущего кадра анимации
+form_t *get_current_form(object_t *o);
 
 
 #endif // !WORLD_H

@@ -10,7 +10,7 @@ static void add_item_state(int id, const char *name)
     snprintf(path, sizeof(path), "images/items/%s_0.png", name);
     frame[0] = load_image(path);
     if (frame[0])
-        register_state(id, create_animation(frame, 1, 1, 1), NULL, NULL);
+        register_state(id, create_animation(frame, 1, 1, 1), NULL, NULL, NULL);
 }
 
 // создать предметы (общий код через макрос)
