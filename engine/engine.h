@@ -15,6 +15,8 @@
 void set_map_size(int width, int height);
 void set_current_map(map_t *map);
 map_t *get_current_map();
+void set_onchange_map(void (*func)());
+void set_player_object(object_t *obj);
 void engine_run();
 
 /// ширина каждой карты в тайлах

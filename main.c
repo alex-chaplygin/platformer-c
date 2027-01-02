@@ -6,7 +6,6 @@
  * @brief  Главная программа игры
  * 
  */
-
 #include <stdio.h>
 #include "engine/engine.h"
 #include "mont.h"
@@ -20,6 +19,9 @@
 #include "items.h"
 #include "lives.h"
 #include "input.h"
+
+#define WINDOW_WIDTH 1280
+#define WINDOW_HEIGHT 800
 
 /// Текущий этаж
 int cur_floor = 0;
@@ -70,14 +72,42 @@ void change_map()
 	    sprintf(buf, "images/atlas%d.png", cur_floor + 1);
 	set_tiles(TILE_SIZE, TILE_SIZE, buf);
 	map_free(get_current_map());
-	//	map_add_object(m, player_object);
+	map_add_object(m, player_object);
 	set_current_map(m);
     }
 }
 
+/** 
+ * Когда игрок вышел за пределы карты
+ */
+void on_change_map()
+{
+    int x = player_object->pos.x;
+    int y = player_object->pos.y;
+    map_remove_nodelete_object(get_current_map(), player_object);
+    if (x < 0) {
+	cur_room--;
+	x = WINDOW_WIDTH;
+    } else if (x > WINDOW_WIDTH) {
+	cur_room++;
+	x = 0;
+    } else if (y < 0) {
+	cur_floor--;
+	cur_room--;
+	y = WINDOW_HEIGHT;
+    } else if (y > WINDOW_HEIGHT) {
+	cur_floor++;
+	cur_room++;
+	y = 10;
+    }
+    player_object->pos.x = x;
+    player_object->pos.y = y;
+    change_map();
+}
+
 int main(int argc, char *argv[]) 
 {
-    create_window(1280, 800, "Montezuma's revenge");
+    create_window(WINDOW_WIDTH, WINDOW_HEIGHT, "Montezuma's revenge");
     init_plats();
     init_spider();
     init_snake();
@@ -86,10 +116,12 @@ int main(int argc, char *argv[])
     init_skulls();
     init_player();
     set_map_size(SCREEN_COLS, SCREEN_ROWS);
-    change_map();
+    set_onchange_map(on_change_map);
+    change_map();    
     set_key_down(mont_key_down);
     set_key_up(mont_key_up);
     engine_run();
+    destroy_window();
     return 0;
 }
 

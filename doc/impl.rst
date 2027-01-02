@@ -368,6 +368,12 @@
 
    // получить текущую карту
    map_t *get_current_map();
+
+   // задать объект игрока
+   void set_player_object(object_t *obj);
+   
+   // задать функцию для смены карты
+   void set_onchange_map(void (*func)())
    
    // запуск движка
    void engine_run();

@@ -59,7 +59,7 @@ void map_add_object(map_t *map, object_t *obj)
 }
 
 /**
- * @brief Помечает объект карты на удаление после обхода списка.
+ * @brief Удаляет объект с карты и сам объект.
  * @param map Карта.
  * @param obj Объект.
  */
@@ -69,6 +69,20 @@ void map_remove_object(map_t *map, object_t *obj)
         return;
 
     list_remove_object(map->objects, obj);
+    obj->map = NULL;
+}
+
+/**
+ * @brief Удаляет объект с карты без удаления объекта
+ * @param map Карта.
+ * @param obj Объект.
+ */
+void map_remove_nodelete_object(map_t *map, object_t *obj)
+{
+    if (map == NULL || obj == NULL)
+        return;
+
+    unlink_object(map->objects, obj, 0);
     obj->map = NULL;
 }
 

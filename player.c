@@ -62,4 +62,5 @@ void init_player()
     add_player_state(PLAYER_ENEMY,       "hero_enemy",       2, 8, NULL, NULL);
     add_player_state(PLAYER_SPLAT,       "hero_splat",       2, 8, NULL, NULL);
     player_object = create_object(PLAYER_ID, vec3_create(100, 494, 1), PLAYER_STAND_RIGHT);
+    set_player_object(player_object);
 }

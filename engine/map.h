@@ -23,8 +23,10 @@ void map_free(map_t *map);
 // добавить объект на карту
 void map_add_object(map_t *map, object_t *obj);
 
-// пометить объект карты на удаление
+// удалить объект с карты и сам объект
 void map_remove_object(map_t *map, object_t *obj);
+// удалить объект с карты не удаляя объект
+void map_remove_nodelete_object(map_t *map, object_t *obj);
 
 // изменить тайл на карте
 void set_map_tile(map_t *map, int row, int col, int tile);
