@@ -56,7 +56,7 @@ void list_remove_object(object_list_t *list, object_t *obj)
  * unlink_object - исключить объект из списка, освободить объект и его спрайт
  * через delete_object и вернуть указатель на следующий объект.
  */
-static object_t *unlink_object(object_list_t *list, object_t *obj)
+object_t *unlink_object(object_list_t *list, object_t *obj, int del)
 {
     object_t *next = obj->next;
 
@@ -68,7 +68,8 @@ static object_t *unlink_object(object_list_t *list, object_t *obj)
         next->prev = obj->prev;
     else
         list->tail = obj->prev;
-    delete_object(obj);
+    if (del)
+	delete_object(obj);
     return next;
 }
 
@@ -83,7 +84,7 @@ void list_remove_objects(object_list_t *list)
     object_t *cur = list->head;
     while (cur != NULL) {
         if (cur->current_state == -1)
-            cur = unlink_object(list, cur);
+            cur = unlink_object(list, cur, 1);
         else
             cur = cur->next;
     }
@@ -98,6 +99,6 @@ void list_free(object_list_t *list)
         return;
     object_t *cur = list->head;
     while (cur != NULL)
-        cur = unlink_object(list, cur);
+        cur = unlink_object(list, cur, 1);
     free(list);
 }

@@ -14,5 +14,6 @@ void list_add_object(object_list_t *list, object_t *obj);
 void list_remove_object(object_list_t *list, object_t *obj);
 void list_remove_objects(object_list_t *list);
 void list_free(object_list_t *list);
+object_t *unlink_object(object_list_t *list, object_t *obj, int del);
 
 #endif
