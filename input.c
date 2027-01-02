@@ -113,19 +113,24 @@ void player_do_jump()
 /** 
  * Игрок пытается полезть по лестнице или веревке
  */
-void player_ladder_rope()
+void player_ladder_rope(char k)
 {
+    int dir = (k == 'w') ? -1 : 1;
     map_t *m = get_current_map();
     int tile_up = get_map_vector_tile(m, player_object->pos.x, player_object->pos.y, TILE_SIZE, -1);
     int tile_down = get_map_vector_tile(m, player_object->pos.x, player_object->pos.y, TILE_SIZE, TILE_SIZE/2 + TILE_SIZE * PLAYER_SIZE);
     printf("tile up: %d tile down %d\n", tile_up, tile_down);
     if (is_ladder(tile_up) || is_ladder(tile_down)) {
 	player_object->pos.x = (player_object->pos.x / TILE_SIZE + 1) * TILE_SIZE - TILE_SIZE/2;
+	player_object->pos.y += dir * PLAYER_SPEED;
+	set_velocity(player_object, vec3_create(0, dir * PLAYER_SPEED, 0));
 	object_set_state(player_object, PLAYER_LADDER);
 	play_sound(LADDER_SOUND);
     } else if (is_rope(tile_up) || is_rope(tile_down)) {
 	set_velocity(player_object, vec3_create(0, 0, 0));
 	player_object->pos.x = (player_object->pos.x / TILE_SIZE + 1) * TILE_SIZE - TILE_SIZE/2;
+	player_object->pos.y += dir * PLAYER_SPEED;
+	set_velocity(player_object, vec3_create(0, dir * PLAYER_SPEED, 0));
 	object_set_state(player_object, PLAYER_ROPE);
 	play_sound(ROPE_SOUND);
     }
@@ -141,15 +146,21 @@ void mont_key_down(char k)
 {
     void change_map();
     if (k == 'i') {
+	map_remove_nodelete_object(get_current_map(), player_object);
 	cur_floor--;
+	cur_room--;
 	change_map();
     } else if (k == 'k') {
+	map_remove_nodelete_object(get_current_map(), player_object);
 	cur_floor++;
+	cur_room++;
 	change_map();
     } else if (k == 'j') {
+	map_remove_nodelete_object(get_current_map(), player_object);
 	cur_room--;
 	change_map();
     } else if (k == 'l') {     
+	map_remove_nodelete_object(get_current_map(), player_object);
 	cur_room++;
 	change_map();
     } else if (k == '=' || k == '+') {
@@ -176,7 +187,7 @@ void mont_key_down(char k)
 		break;
 	    case 'w':
 	    case 's':
-		player_ladder_rope();
+		player_ladder_rope(k);
 		break;
 	    default:
 		break;
