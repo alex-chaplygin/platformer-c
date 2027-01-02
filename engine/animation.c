@@ -151,7 +151,7 @@ void draw_animation(animation_t *anim, int x, int y)
         return;
     if (!anim->frames[anim->current_frame])
       return;
-    draw_image(anim->frames[anim->current_frame], x, y);
+    draw_image(animation_image(anim), x, y);
 }
 
 /** 
@@ -168,4 +168,20 @@ void destroy_animation(animation_t *anim)
     else if (anim->type == ANIM_TILE)
 	free(anim->tiles);
     free(anim);
+}
+
+/** 
+ * Получить текущее изображение
+ *
+ * @param anim анимация
+ *
+ * @return изображение текущего кадра
+ */
+image_t *animation_image(animation_t *anim)
+{
+    if (!anim)
+	return NULL;
+    if (!anim->frames[anim->current_frame])
+	return NULL;
+    return anim->frames[anim->current_frame];
 }

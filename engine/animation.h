@@ -26,11 +26,12 @@ typedef struct {
 } animation_t;
 
 animation_t* create_animation(image_t **frames, int frame_count, int speed, int looping);
-animation_t* create_tile_animation(int *tiles, int width, int height, int frame_count, int speed, int looping) ;
+animation_t* create_tile_animation(int *tiles, int width, int height, int frame_count, int speed, int looping);
 void update_animation(animation_t *anim);
 void pause_animation(animation_t *anim);
 void resume_animation(animation_t *anim);
 void draw_animation(animation_t *anim, int x, int y);
 void destroy_animation(animation_t *anim);
+image_t *animation_image(animation_t *anim);
 
 #endif
