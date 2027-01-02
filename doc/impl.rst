@@ -356,6 +356,10 @@
    // vx, vy - вектор от начала отсчета
    int get_map_vector_tile(map_t *map, int x, int y, int vx, int vy);
 
+   // получить объект из карты по координатам
+   object_t *get_map_object(map_t *map, int x, int y);
+   // получить объект из карты по координатам и векторц
+   object_t *get_map_vector_object(map_t *map, int x, int y, int vx, int vy);
 
 Модуль engine
 -------------
